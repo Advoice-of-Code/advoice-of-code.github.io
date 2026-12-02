@@ -1,27 +1,45 @@
 name: Check submission
-# Runs OUR copy of the checker from main on the pull request's files, read as data.
+# Runs OUR copy of the checker from main on the pull request's files, read as data, then merges if it passes.
 # pull_request_target: the workflow and scripts come from main, so a pull request cannot change the check.
 # Nothing from the pull request is ever run: its files are only read with `git show`.
 on: pull_request_target
-permissions: { contents: read, pull-requests: read }
+permissions: {}
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: read }
+    env:
+      SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4          # main (the base), not the pull request
         with: { persist-credentials: false }
       - name: Fetch the pull request as data
-        run: git fetch -q --no-tags origin "pull/${{ github.event.pull_request.number }}/head:pr"
-      - name: Only one new file in submissions/
-        env: { GH_TOKEN: "${{ github.token }}" }
+        run: git fetch -q --no-tags "https://github.com/${{ github.repository }}" "pull/${{ github.event.pull_request.number }}/head" && git cat-file -e "$SHA"
+      - name: Only submission files
         run: |
-          changed=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename')
-          echo "$changed"
+          changed=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[] | select(.status != "removed") | .filename')
+          removed=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[] | select(.status == "removed") | .filename')
+          echo "changed: $changed"
+          if [ -n "$removed" ]; then echo "::error::A submission may not delete files: $removed"; exit 1; fi
+          if [ -z "$changed" ]; then echo "::error::No files changed"; exit 1; fi
           bad=$(echo "$changed" | grep -v -E '^submissions/[A-Za-z0-9_-]{1,60}-d[0-9]{1,2}\.json$' || true)
           if [ -n "$bad" ]; then echo "::error::A submission may only add or change submissions/<your-login>-d<day>.json. Also changed: $bad"; exit 1; fi
           mkdir -p /tmp/pr/submissions
-          for f in $changed; do git show "pr:$f" > "/tmp/pr/$f"; done
+          for f in $changed; do git show "$SHA:$f" > "/tmp/pr/$f"; done
           echo "$changed" | sed 's#^#/tmp/pr/#' > /tmp/pr/list.txt
       - name: Check format, author and privacy
         env: { PR_AUTHOR: "${{ github.event.pull_request.user.login }}" }
         run: python3 scripts/check_submission.py --author "$PR_AUTHOR" $(cat /tmp/pr/list.txt)
+
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write, actions: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - name: Merge exactly the checked version, then rebuild the site
+        run: |
+          gh pr merge "${{ github.event.pull_request.number }}" -R "${{ github.repository }}" --squash \
+            --match-head-commit "${{ github.event.pull_request.head.sha }}"
+          gh workflow run pages.yml -R "${{ github.repository }}" --ref main
