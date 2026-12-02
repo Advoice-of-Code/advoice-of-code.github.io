@@ -15,8 +15,10 @@ cd "$tmp/repo"
 git remote add upstream "https://github.com/$REPO.git" 2>/dev/null || true
 git fetch -q --depth 1 upstream main && git checkout -q -b "submit-$name" upstream/main
 mkdir -p submissions && cp "$here/$f" "submissions/$name.json"
-git add "submissions/$name.json" && git commit -qm "Submit $name"
-git push -q origin "submit-$name"
+git add -f "submissions/$name.json"
+git diff --cached --quiet && { echo "Nothing to submit: submissions/$name.json is already on main with the same content."; exit 1; }
+git commit -qm "Submit $name"
+git push -q -f origin "submit-$name"
 title=$(python3 -c "import json,sys;s=json.load(open(sys.argv[1]));print(f\"Day {s['day']}: {s['title']}\")" "submissions/$name.json")
 gh pr create --repo "$REPO" --head "$login:submit-$name" --title "$title" \
   --body "Submission \`$name\`. The privacy scan passed on my machine; the check runs again here."

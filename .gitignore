@@ -16,6 +16,3 @@ mockup/
 /transcript.html
 scripts/render_page.py
 scripts/transcript.template.html
-# your Day 1 goes in by pull request, not straight onto main
-submissions/advibe-d1.json
-submissions/titojankowski-d1.json
