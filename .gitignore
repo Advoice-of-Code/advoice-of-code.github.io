@@ -18,3 +18,4 @@ scripts/render_page.py
 scripts/transcript.template.html
 input/
 .advibe.json
+.advoice.json

@@ -87,7 +87,7 @@ footer a{color:var(--mut);text-decoration:underline}
 </style></head>
 <body>
 <div id="app"></div>
-<footer><a href="#/s/advibe-d0">making of</a> · <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io" target="_blank" rel="noopener">github</a> · unofficial fan project, not part of <a href="https://adventofcode.com" target="_blank" rel="noopener">Advent of Code</a></footer>
+<footer><a href="#/s/advibe-d0">making of</a> · <a href="https://github.com/Advoice-of-Code/advoice-of-code.github.io" target="_blank" rel="noopener">github</a> · unofficial fan project, not part of <a href="https://adventofcode.com" target="_blank" rel="noopener">Advent of Code</a></footer>
 <script src="data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -146,7 +146,7 @@ const views = {
      <div class="sort">fewest <button class="${SORT==="words"?"on":""}" onclick="setSort('words')">words</button> · <button class="${SORT==="time"?"on":""}" onclick="setSort('time')">fastest</button></div>
      ${scores()}
    </div>
-   <a class="peek" href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/blob/main/PROMPT.md" target="_blank" rel="noopener" title="read the whole prompt">${esc((window.PROMPT||"").split("\n").filter(Boolean).slice(0,3).join("\n"))}<span class="full">read it all ↗</span></a>
+   <a class="peek" href="https://github.com/Advoice-of-Code/advoice-of-code.github.io/blob/main/PROMPT.md" target="_blank" rel="noopener" title="read the whole prompt">${esc((window.PROMPT||"").split("\n").filter(Boolean).slice(0,3).join("\n"))}<span class="full">read it all ↗</span></a>
    <div class="btns">
      <button class="btn" onclick="copyPrompt(this)">COPY THE PROMPT</button>
      <button class="btn alt" onclick="$('.how').classList.toggle('open')">HOW TO PLAY</button>
@@ -158,7 +158,7 @@ const views = {
      <li>Put the prompt in your puzzle folder as <code>CLAUDE.md</code>.</li>
      <li>Open the day's puzzle on Advent of Code and talk it through with your AI. Type your answer into Advent of Code to get your star.</li>
      <li>Say <b>"submit it"</b>. It posts your whole conversation, or only your score if you chose that at setup. It opens a pull request. Merged = you're on the board.</li>
-   </ol><p style="color:var(--mut);font-size:13px">First time: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code> · <a href="prompt.md">read the prompt</a></p></div>
+   </ol><p style="color:var(--mut);font-size:13px">First time: <code>gh repo clone Advoice-of-Code/advoice-of-code.github.io ~/advoice-of-code</code> · <a href="prompt.md">read the prompt</a></p></div>
  </main>`,
  s: id => {
   const s = S.find(x=>x.id===id); if(!s) return `<main><p>Not found. <a href="#/">back</a></p></main>`;

@@ -40,15 +40,15 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 - If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
 
 ## First time only
-The Advoice of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle:
+The Advoice of Code repo is cloned at `~/advoice-of-code` (`gh repo clone Advoice-of-Code/advoice-of-code.github.io ~/advoice-of-code` if it is not). If `~/advoice-of-code/.advoice.json` does not exist, before the puzzle:
 1. Get my GitHub login with `gh api user --jq .login`. If `gh` is not logged in, ask me to run `gh auth login`.
 2. Ask me: "When you submit, should I post your whole conversation, or only your score (words, time and stars)?"
 
-Save it as `{"github": "<login>", "transcript": true}` (or `false` for score only) in `~/advibe-of-code/.advibe.json`. It stays on my computer. If I want to change it later, I will say so.
+Save it as `{"github": "<login>", "transcript": true}` (or `false` for score only) in `~/advoice-of-code/.advoice.json`. It stays on my computer. If I want to change it later, I will say so.
 
 ## "Submit it"
 When I say "submit it" (or "post it"):
 1. Find this session's log: the newest `.jsonl` in `~/.claude/projects/<this folder, with / as ->/`.
-2. In `~/advibe-of-code`, run `python3 scripts/add_session.py <log> --github <login from .advibe.json> --day <N> --stars <N> --title "<one line about what happened>"`. Add `--private` if `.advibe.json` says `"transcript": false`: then only my score is posted, and the conversation stays on my computer.
+2. In `~/advoice-of-code`, run `python3 scripts/add_session.py <log> --github <login from .advoice.json> --day <N> --stars <N> --title "<one line about what happened>"`. Add `--private` if `.advoice.json` says `"transcript": false`: then only my score is posted, and the conversation stays on my computer.
 3. Show me the privacy scan report (for the full conversation), the title, and whether it posts the conversation or only the score. Ask "Post it?" and stop.
 4. Only after I say yes: run `scripts/submit.sh submissions/<login>-d<N>.json`. It opens a pull request. Give me the link. When the pull request is merged, I am on the leaderboard.
