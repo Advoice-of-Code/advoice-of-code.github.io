@@ -35,11 +35,11 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 - If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
 
 ## First time only
-The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle, ask me two things, one at a time:
-1. My GitHub login.
-2. "When you submit, should I post your whole conversation, or only your score (words, time and stars)?"
+The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle:
+1. Get my GitHub login with `gh api user --jq .login`. If `gh` is not logged in, ask me to run `gh auth login`.
+2. Ask me: "When you submit, should I post your whole conversation, or only your score (words, time and stars)?"
 
-Save my answers as `{"github": "<login>", "transcript": true}` (or `false` for score only) in `~/advibe-of-code/.advibe.json`. It stays on my computer. If I want to change it later, I will say so.
+Save it as `{"github": "<login>", "transcript": true}` (or `false` for score only) in `~/advibe-of-code/.advibe.json`. It stays on my computer. If I want to change it later, I will say so.
 
 ## "Submit it"
 When I say "submit it" (or "post it"):
