@@ -18,3 +18,4 @@ conversation. The site shows every transcript and a leaderboard: stars first, th
 > [Andrej Karpathy, Feb 2, 2025](https://x.com/karpathy/status/1886192184808149383)
 
 The site is in `site/`. GitHub Actions builds it with `python3 scripts/build_site.py` and publishes it to https://advibe-of-code.github.io on every merge. Day 0 is the conversation that made it.
+
