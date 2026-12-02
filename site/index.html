@@ -47,6 +47,7 @@ h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .how{max-width:520px;margin:18px auto 0;text-align:left;display:none;font-size:15px}
 .how.open{display:block}
 .how ol{padding-left:1.4em}.how li{margin:8px 0}
+blockquote{margin:0 0 18px;padding:12px 16px;border-left:4px solid var(--yellow);background:#ffe14d12;font-style:italic;color:var(--fg)}blockquote a{font-style:normal;font-size:13px}
 code{background:#ffffff14;padding:1px 6px;border-radius:3px;font-size:.9em}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 20px 30px}
 footer a{color:var(--mut);text-decoration:underline}
@@ -126,6 +127,7 @@ const views = {
      <button class="btn alt" onclick="$('.how').classList.toggle('open')">HOW TO PLAY</button>
    </div>
    <div class="how">
+   <blockquote>"There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists. … I just talk to Composer with SuperWhisper so I barely even touch the keyboard."<br><a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, Feb 2, 2025</a></blockquote>
    <p>The puzzles are the real ones from <a href="https://adventofcode.com">Advent of Code</a>. We don't make our own. Read each day's puzzle there, get your input there, and get your stars there.</p>
    <ol>
      <li>Put the prompt in your puzzle folder as <code>CLAUDE.md</code>.</li>
