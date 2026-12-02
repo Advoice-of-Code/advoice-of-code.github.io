@@ -41,6 +41,10 @@ h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 
 /* buttons */
+.peek{display:block;max-width:520px;margin:0 auto 18px;padding:10px 14px;text-align:left;font-size:13px;line-height:1.5;color:var(--mut);background:#0b0620;border:1px dashed #ffffff30;max-height:4.6em;overflow:hidden;position:relative;white-space:pre-wrap}
+.peek:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(transparent,#0b0620)}
+.peek:hover{color:var(--fg);border-color:var(--cyan)}
+.peek .full{position:absolute;right:0;bottom:0;z-index:1;color:var(--cyan);font-size:12px;background:#0b0620;padding:4px 12px 6px 14px;box-shadow:-12px 0 12px #0b0620}
 .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .btn{font-family:"Press Start 2P";font-size:12px;padding:16px 18px;border:0;cursor:pointer;color:var(--bg);background:var(--yellow);box-shadow:0 6px 0 #b8941a;transition:transform .08s}
 .btn.alt{background:var(--mint);box-shadow:0 6px 0 #1fa877}
@@ -123,6 +127,7 @@ const views = {
      <div class="sort">fewest <button class="${SORT==="words"?"on":""}" onclick="setSort('words')">words</button> · <button class="${SORT==="time"?"on":""}" onclick="setSort('time')">fastest</button></div>
      ${scores()}
    </div>
+   <a class="peek" href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/blob/main/PROMPT.md" target="_blank" rel="noopener" title="read the whole prompt">${esc((window.PROMPT||"").split("\n").filter(Boolean).slice(0,3).join("\n"))}<span class="full">read it all ↗</span></a>
    <div class="btns">
      <button class="btn" onclick="copyPrompt(this)">COPY THE PROMPT</button>
      <button class="btn alt" onclick="$('.how').classList.toggle('open')">HOW TO PLAY</button>
