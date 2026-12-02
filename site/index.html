@@ -1,287 +1,155 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Advibe of Code: Advent of Code, said out loud</title>
+<title>Advibe of Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" type="text/markdown" href="index.md">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fff8ee;--paper:#fffdf8;--ink:#3b2f2f;--mut:#8a7a70;--red:#e0483e;--red2:#ffdcd6;--green:#2f8f5b;--green2:#d6f2df;--gold:#f5b82e;--sky:#1d2a4d;--line:#f0e2d0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Nunito,ui-rounded,system-ui,sans-serif}
-a{color:inherit}
-h1,h2,h3,.fred{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:600;line-height:1.2}
-
-/* hero */
-.hero{background:linear-gradient(#1d2a4d,#34447a);color:#fff;position:relative;overflow:hidden;padding:0 20px 70px;text-align:center}
-.lights{display:flex;justify-content:space-around;padding:0 10px;height:46px;background:radial-gradient(ellipse at 50% -40px,transparent 58%,#0d1529 59%,#0d1529 61%,transparent 62%) 0 0/110px 70px repeat-x}
-.bulb{width:14px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:20px;animation:blink 2.4s infinite}
-.bulb:nth-child(4n+1){background:#00cc00;color:#00cc00}.bulb:nth-child(4n+2){background:#ffd34d;color:#ffd34d;animation-delay:.6s}
-.bulb:nth-child(4n+3){background:#4ee08a;color:#4ee08a;animation-delay:1.2s}.bulb:nth-child(4n){background:#ffff66;color:#ffff66;animation-delay:1.8s}
-@keyframes blink{0%,100%{box-shadow:0 0 14px 3px currentColor;opacity:1}50%{box-shadow:none;opacity:.45}}
-.hero nav{display:flex;justify-content:center;gap:22px;margin:14px 0 30px;font-weight:700;font-size:15px}
-.hero nav a{text-decoration:none;opacity:.8}.hero nav a:hover,.hero nav a.on{opacity:1;text-decoration:underline wavy var(--gold)}
-.logo{font-size:64px;margin:0;letter-spacing:-1px}
-.logo .v{color:var(--gold);display:inline-block;animation:wob 3s ease-in-out infinite}
-@keyframes wob{50%{transform:rotate(-6deg) scale(1.08)}}
-.tag{font-size:20px;opacity:.9;margin:6px 0 22px}
-.mic{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:99px;padding:10px 22px 10px 12px;font-weight:700;box-shadow:0 6px 0 #0d1529}
-.mic b{background:var(--red);color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-.wave{display:inline-flex;gap:3px;align-items:center;height:20px}.wave i{width:3px;background:var(--red);border-radius:2px;animation:wv 1s ease-in-out infinite}
-.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
-@keyframes wv{0%,100%{height:4px}50%{height:18px}}
-.snow{position:absolute;inset:0;pointer-events:none}
-.flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(520px) rotate(200deg)}}
-.hill{position:absolute;bottom:-2px;left:0;right:0;height:46px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
-
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
-section{margin-top:40px}
-h2{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
-
-/* calendar */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
-.door{aspect-ratio:1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
-  background:var(--paper);border:3px dashed var(--line);color:#c9b8a6;font-family:Fredoka;font-size:30px;text-decoration:none}
-.door small{font-family:Nunito;font-size:12px;font-weight:700}
-.door.open{background:var(--red);border:3px solid #b8322a;color:#fff;box-shadow:0 6px 0 #b8322a;cursor:pointer;transition:transform .15s}
-.door.open:hover{transform:translateY(-3px) rotate(-2deg)}
-.door.open::after{content:"🎀";position:absolute;top:-12px;right:-8px;font-size:26px}
-.door.zero{background:var(--green);border-color:#22704a;box-shadow:0 6px 0 #22704a}
-.door.zero::after{content:"🎄"}
-
-/* leaderboard */
-.board{background:var(--paper);border-radius:22px;border:2px solid var(--line);overflow:hidden}
-.board table{width:100%;border-collapse:collapse}
-.board th{font:600 13px Fredoka;color:var(--mut);text-align:left;padding:12px 14px;background:#fbf1e3;text-transform:uppercase;letter-spacing:.5px}
-.board td{padding:12px 14px;border-top:1px solid var(--line)}
-.pills{margin:0 0 10px;font-weight:700;color:var(--mut);font-size:14px}
-.pill{border:2px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 14px;margin-left:6px;font:600 14px Fredoka;cursor:pointer;color:var(--ink)}
-.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-th.sortable{cursor:pointer}th.sortable.on{color:var(--red)}
-td.hot b{color:var(--red)}
-.board tr.row{cursor:pointer}.board tr.row:hover td{background:#fff3e4}
-.rank{font:700 20px Fredoka;width:54px;text-align:center}
-.who{display:flex;align-items:center;gap:10px;font-weight:700}
-.ava{width:38px;height:38px;border-radius:50%;background:var(--red2);display:grid;place-items:center;font-size:20px;flex:none}
-.stars{color:var(--gold);font-size:18px;letter-spacing:2px}.stars .no{color:#e9dccb}
-.num{font-variant-numeric:tabular-nums}.dim{color:var(--mut);font-size:13px}
-.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;white-space:nowrap}
-.chip.onebreath{background:#e5ecff;color:#3550b5}.chip.blindfold{background:var(--green2);color:var(--green)}.chip.shame{background:var(--red2);color:#b8322a}
-.chip.priv{background:#efe7ff;color:#6a43c7}.chip.real{background:var(--gold);color:#4a3500}
-
-/* cards */
-.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;display:block;transition:transform .15s, box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
-.card h3{font-size:19px;margin:10px 0 8px}
-.card .peek{background:#eef4ff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;color:#2a3d6b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card.real{border-color:var(--gold);background:linear-gradient(135deg,#fffaf0,#fff3d6)}
-
-/* reader */
-.rhead{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.rhead .ava{width:56px;height:56px;font-size:30px}
-.rhead h1{font-size:26px;margin:0}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.stat{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-size:14px}.stat b{font:600 20px Fredoka;display:block}
-.chat{margin-top:22px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:78%;padding:12px 16px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;position:relative}
-.msg .meta{font-size:11px;font-weight:700;opacity:.6;margin-bottom:3px;white-space:normal}
-.msg.you{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
-.msg.you .meta::before{content:"🎙️ "}
-.msg.claude{align-self:flex-start;background:#fff;border:2px solid var(--line);border-bottom-left-radius:6px}
-.tools{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}
-.tool{background:#f4ece0;color:#7a6a5c;border-radius:10px;padding:3px 10px;font:12px ui-monospace,Menlo,monospace}
-.redact{background:#2d2440;color:#d9ccff;border-radius:6px;padding:0 6px;font-size:.85em;font-weight:700;white-space:nowrap}
-.msg .q{display:inline-block;border-left:4px solid var(--gold);padding-left:10px;font-style:italic}
-.msg a{color:var(--red)}
-.promptbox{position:relative;background:#2d2440;color:#efe8ff;border-radius:20px;padding:20px 22px;max-height:420px;overflow:auto}
-.promptbox pre{margin:0;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace}
-.promptbox button{position:sticky;float:right;top:0;background:var(--gold);border:0;border-radius:99px;padding:6px 16px;font:600 14px Fredoka;cursor:pointer}
-.back{display:inline-block;margin:26px 0 14px;font-weight:700;text-decoration:none;color:var(--red)}
-.shield{margin-top:14px;background:#f4efff;border:2px solid #e0d4ff;border-radius:16px;padding:12px 16px;font-size:14px;color:#4b3594}
-
-/* submit */
-.steps{counter-reset:s;display:grid;gap:14px}
-.step{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px 16px 66px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 18px Fredoka}
-code{background:#f4ece0;border-radius:6px;padding:1px 6px;font-size:.9em}
-blockquote{margin:0;background:var(--paper);border-left:6px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px;font-size:17px}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:30px}
-@media(max-width:700px){.cal{grid-template-columns:repeat(4,1fr)}.logo{font-size:44px}.hide-m{display:none}.msg{max-width:92%}}
-
-/* ===== terminal theme: black + green ===== */
-:root{--cream:#0f0f23;--paper:#10101a;--ink:#cccccc;--mut:#7f7f99;--red:#00cc00;--red2:#0b2a0b;--green:#00cc00;--green2:#0b2a0b;--gold:#ffff66;--line:#2a2a40}
-body{font:15px/1.6 "Source Code Pro",ui-monospace,Menlo,monospace;background:#0f0f23;color:#ccc}
-h1,h2,h3,.fred,.door,.rank,.stat b,.pill,.promptbox button,th{font-family:"Source Code Pro",ui-monospace,Menlo,monospace!important}
-h2{color:#fff;font-weight:400}h2::before{content:"--- "}h2::after{content:" ---"}
+body{background:#0f0f23;color:#ccc;font:300 14pt/1.45 "Source Code Pro",monospace;margin:0;padding:0 1em}
 a{color:#009900;text-decoration:none}a:hover{color:#99ff99}
-.hero{background:#0f0f23;border-bottom:1px solid #1f1f3a;padding-bottom:36px}
-.hill{display:none}
-.hero nav a{color:#009900;opacity:1}.hero nav a:hover,.hero nav a.on{color:#99ff99;text-decoration:none}
-.hero nav a.on::before{content:"["}.hero nav a.on::after{content:"]"}
-.logo{font-weight:400;color:#00cc00;text-shadow:0 0 2px #00cc00,0 0 10px #00cc00;letter-spacing:0}
-.logo .v{color:var(--gold);text-shadow:0 0 6px var(--gold)}
-.tag{color:#ccc}
-.mic{background:#10101a;color:#ccc;border:1px solid #333340;box-shadow:none;border-radius:4px}
-.mic b{background:#0b2a0b;border:1px solid #00cc00;color:#fff}.wave i{background:#00cc00}
-.flake{color:#ccc;opacity:.35}
-.lights{background:none}
-.sub{color:#7f7f99}
-.door{background:#10101a;border:1px solid #2a2a40;border-radius:4px;color:#333355}
-.door.open,.door.zero{background:#0f0f23;border:1px solid #00cc00;color:#00cc00;box-shadow:0 0 8px #00cc0066;text-shadow:0 0 6px #00cc00}
-.door.open small{color:var(--gold);text-shadow:0 0 5px var(--gold)}
-.door.open::after{content:"*";color:var(--gold);font-size:28px;top:-4px;right:6px;text-shadow:0 0 8px var(--gold)}
-.door.zero::after{content:"*"}
-.door.open:hover{transform:none;background:#0b2a0b}
-.board,.card,.rhead,.stat,.step,.pill{background:#10101a;border:1px solid #2a2a40;border-radius:4px}
-.board th{background:#0f0f23;color:#7f7f99}
-.board tr.row:hover td{background:#16162a}
-.who{color:#fff}.ava{background:#0b2a0b;border:1px solid #1d5a1d}
-.stars{color:var(--gold);text-shadow:0 0 5px var(--gold)}.stars .no{color:#333355;text-shadow:none}
-.chip{border-radius:2px;background:#16162a!important;border:1px solid #2a2a40}
-.chip.onebreath{color:#66ccff}.chip.blindfold{color:#00cc00}.chip.shame{color:#ff6666}.chip.priv{color:#cc99ff}.chip.real{color:var(--gold);border-color:#66662a}
-.card:hover{box-shadow:0 0 10px #00cc0044;border-color:#00cc00}
-.card.real{border-color:#4d4d1a;background:#10101a}
-.card .peek{background:#0b2a0b;color:#99ff99;border-radius:2px}
-.card h3,.rhead h1{color:#fff;font-weight:400}
-.msg{border-radius:4px;font-size:14px}
-.msg.you{background:#0b2a0b;color:#ccffcc;border:1px solid #00cc00;box-shadow:0 0 6px #00cc0033}
-.msg.claude{background:#10101a;color:#ccc;border:1px solid #2a2a40}
-.msg .meta{color:#7f7f99;opacity:1}.msg.you .meta{color:#00cc00}
-.msg a{color:#00cc00}.msg .q{border-color:var(--gold);color:#ffff99}
-.tool{background:#0f0f23;border:1px solid #2a2a40;color:#7f7f99;border-radius:2px}
-code{background:#16162a;color:#fff;border-radius:2px;outline:1px solid #2a2a40}
-.redact{background:#2a1a40;color:#cc99ff;border-radius:2px}
-.shield{background:#16102a;border:1px solid #3a2a5a;color:#cc99ff;border-radius:4px}
-blockquote{background:#10101a;border-left:3px solid var(--gold);border-radius:0;color:#ccc}
-.step::before{background:#0f0f23;border:1px solid #00cc00;color:#00cc00;border-radius:2px;font-weight:400}
-.promptbox{background:#0a0a18;border:1px solid #2a2a40;border-radius:4px;color:#ccc}
-.promptbox button{background:#0b2a0b;color:#00cc00;border:1px solid #00cc00;border-radius:2px}
-.pill.on{background:#0b2a0b;color:#00cc00;border-color:#00cc00}
-th.sortable.on,td.hot b{color:#00cc00;text-shadow:0 0 4px #00cc00}
-.back{color:#009900}
-footer{color:#555577}
-.door small{font-family:"Source Code Pro",ui-monospace,Menlo,monospace}
-.rhead{flex-wrap:nowrap}footer a{color:#009900}
+h1,h2{font-size:1em;font-weight:normal}
+pre,code{font-family:"Source Code Pro",monospace}
+header{white-space:nowrap;margin:1em 0 2em}
+header h1{display:inline-block;margin:0;padding-right:1em}
+header h1 a,header h1 span{color:#00cc00;text-shadow:0 0 2px #00cc00,0 0 5px #00cc00}
+header h1 a:hover{color:#99ff99}
+header .wrap{opacity:.33}
+header nav{display:inline-block}header nav a{padding:0 .5em}
+main{max-width:52em}
+em{color:#fff;font-style:normal;text-shadow:0 0 5px #fff}
+.star{color:#ffff66}.star.no{color:#333340}
+.quiet{opacity:.5}
+.dim{color:#333340}
+code{background:#10101a;outline:1px solid #333340;padding:0 2px}
+h2.day{color:#fff;margin:1.5em 0 1em}
+pre.cal{line-height:1.2;margin:0 0 2em}
+.wave{color:#00cc00;text-shadow:0 0 4px #00cc00}
+.board{white-space:pre;line-height:1.5}
+.you{color:#99ff99}
+.you .who{color:#00cc00}
+.claude .who{color:#7f7f99}
+.turn{margin:0 0 1.2em;white-space:pre-wrap;overflow-wrap:anywhere}
+.tool{opacity:.45;margin:0 0 1.2em;white-space:pre-wrap}
+.redact{color:#cc99ff}
+.q{color:#ffff99}
+pre.prompt{white-space:pre-wrap;color:#ccc;border-left:1px solid #333340;padding-left:1em}
+ol{padding-left:2em}li{margin:.4em 0}
+footer{margin:3em 0 2em;font-size:.8em}
+@media(max-width:700px){body{font-size:11pt}header{white-space:normal}}
 </style></head>
 <body>
-<div class="hero">
- <div class="lights" id="lights"></div>
- <nav><a href="#/" data-r="">Calendar</a><a href="#/board" data-r="board">Leaderboard</a><a href="#/s/advibe-d0" data-r="s">How this was made</a><a href="#/submit" data-r="submit">The prompt + submit</a></nav>
- <h1 class="logo">Ad<span class="v">vibe</span> of Code</h1>
- <p class="tag">Advent of Code, said out loud. You think it through by talking, and the conversation is your solution.</p>
- <span class="mic"><b>🎙️</b><span class="wave"><i></i><i></i><i></i><i></i><i></i></span> "hmm… what if I just tally them first?"</span>
- <div class="snow" id="snow"></div><div class="hill"></div>
-</div>
-<div class="wrap" id="app"></div>
-<footer><a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">Advibe of Code on GitHub</a> · Advibe of Code is a fan project, not part of <a href="https://adventofcode.com">Advent of Code</a>. Do the puzzles there. Puzzle inputs are never posted here.<br>
-"Forget that the code even exists." <a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, Feb 2, 2025</a></footer>
+<header>
+ <div><h1><a href="#/">Advibe of Code</a></h1><nav><a href="#/">[Calendar]</a><a href="#/board">[Leaderboard]</a><a href="#/prompt">[Prompt]</a><a href="#/submit">[Submit]</a><a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">[GitHub]</a></nav></div>
+ <div><h1><span class="wrap">  ~$ say </span><a href="#/">2026</a></h1><nav><a href="#/s/advibe-d0">[Making of]</a></nav></div>
+</header>
+<main id="app"></main>
+<footer class="quiet">Advibe of Code is a fan project and is not part of <a href="https://adventofcode.com">Advent of Code</a>. Do the puzzles there. Puzzle inputs are never posted here.<br>
+"...forget that the code even exists." <a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, 2025</a></footer>
 <script src="data.js"></script>
 <script>
-const S = window.SUBMISSIONS, $ = s => document.querySelector(s);
-const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const redact = t => esc(t).replace(/\[(email|phone|secret|ip|redacted|private key)\]/g, '<span class="redact" title="removed by the privacy scan">🛡️ $1</span>');
+const S = window.SUBMISSIONS || [], $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const redact = t => esc(t).replace(/\[(email|phone|secret|ip|redacted|private key)\]/g, '<span class="redact" title="removed by the privacy scan">[$1]</span>');
 const md = t => redact(t)
   .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>')
   .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank">$2</a>')
-  .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+  .replace(/\*\*([^*]+)\*\*/g, "<em>$1</em>")
   .replace(/`([^`]+)`/g, "<code>$1</code>")
-  .replace(/^- /gm, "• ")
   .replace(/^&gt; (.*)$/gm, '<span class="q">$1</span>');
-const BADGE = {onebreath:"🗣️ One-Breath", blindfold:"🙈 Blindfold", shame:"⌨️ Keyboard Shame"};
-// times show in the viewer's own time zone, with its short name (PST, CET, ...)
 const fmtT = iso => new Date(iso).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
-const clock = iso => new Date(iso).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"});
-const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + " min" : Math.floor(m/60) + " h " + (m%60) + " min"; };
-const sinceUnlock = s => S && window.UNLOCK[s.day] ? dur(new Date(s.submitted) - new Date(window.UNLOCK[s.day])) : "–";
-const stars = n => `<span class="stars">${"★".repeat(n)}<span class="no">${"★".repeat(2-n)}</span></span>`;
-const privN = s => Object.values(s.privacy||{}).reduce((a,b)=>a+b,0);
-const chips = s => (s.real?'<span class="chip real">✨ real session</span>':'') + s.badges.map(b=>`<span class="chip ${b}">${BADGE[b]}</span>`).join("") +
-  (privN(s)?`<span class="chip priv">🛡️ ${privN(s)} hidden</span>`:"") + (s.keys?`<span class="chip shame">−${s.keys} keys</span>`:"");
-
-let SORT = "words"; // default: fewest words spoken
+const clock = iso => new Date(iso).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hour12:false});
 const took = s => new Date(s.submitted) - new Date(s.started);
-const SORTS = {words: ["🗣️ Fewest words", (a,b)=>a.words-b.words || took(a)-took(b)],
-               time:  ["⏱️ Fastest solve", (a,b)=>took(a)-took(b) || a.words-b.words]};
-function ranked(day){ // stars first, then the chosen sort
-  return S.filter(s=>s.day===day).sort((a,b)=> b.stars-a.stars || SORTS[SORT][1](a,b));
+const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0") + "m"; };
+const stars = n => `<span class="star">${"*".repeat(n)}</span><span class="star no">${"*".repeat(2-n)}</span>`;
+const pad = (s, n) => String(s).padStart(n);
+const privN = s => Object.values(s.privacy||{}).reduce((a,b)=>a+b,0);
+
+// ---- calendar: a microphone, then one line of sound wave per day ----
+const MIC = [
+"                  .---.",
+"                 /:::::\\",
+"                |:::::::|",
+"                |:::::::|",
+"                 \\:::::/",
+"             \\__  '---'  __/",
+"                \\___|___/",
+"                    |"];
+function wave(day, len){ // a fixed, made-up wave shape for each day
+  const ch = " .:|", out = []; const x = day * 7.3;
+  for (let i = 0; i < len; i++){ const v = Math.abs(Math.sin(x + i*0.55) * Math.cos(day + i*0.21)); out.push(ch[Math.min(3, Math.floor(v*4))]); }
+  return out.join("");
 }
-function setSort(k){ SORT = k; route(); }
-function boardHTML(day, limit){
-  const th = (k, label) => `<th class="sortable ${SORT===k?"on":""}" onclick="setSort('${k}')">${label} ${SORT===k?"▲":""}</th>`;
-  const rows = ranked(day).slice(0, limit).map((s,i)=>`<tr class="row" onclick="location.hash='#/s/${s.id}'">
-   <td class="rank">${["🥇","🥈","🥉"][i]||i+1}</td>
-   <td><div class="who"><span class="ava">${s.avatar}</span><div>@${s.user}<div class="dim">${s.tool}</div></div></div></td>
-   <td>${stars(s.stars)}</td>
-   <td class="num ${SORT==="words"?"hot":""}"><b>${s.words.toLocaleString()}</b> words<div class="dim">${s.prompts} ${s.prompts===1?"thing":"things"} said</div></td>
-   <td class="num ${SORT==="time"?"hot":""}"><b>${dur(took(s))}</b><div class="dim">done ${fmtT(s.submitted)}</div></td>
-   <td class="hide-m">${chips(s)}</td></tr>`).join("");
-  const pills = Object.entries(SORTS).map(([k,[l]])=>`<button class="pill ${SORT===k?"on":""}" onclick="setSort('${k}')">${l}</button>`).join("");
-  return `<div class="pills">Sort: ${pills}</div><div class="board"><table><tr><th></th><th>Elf</th><th>Stars</th>${th("words","Words spoken")}${th("time","Time to solve")}<th class="hide-m">Badges</th></tr>${rows}</table></div>`;
-}
-function card(s){
-  const first = (s.turns.find(t=>t[0]==="you")||["",""])[1];
-  return `<a class="card ${s.real?"real":""}" href="#/s/${s.id}">
-   <div class="who"><span class="ava">${s.avatar}</span><div>@${s.user}<div class="dim">${s.day?"Day "+s.day:"Day 0 · the making of"} · ${fmtT(s.submitted)}</div></div></div>
-   <h3>${esc(s.title)}</h3><div class="peek">🎙️ ${redact(first)}</div>
-   <div style="margin-top:10px">${s.day?stars(s.stars)+" ":""}${chips(s)}</div></a>`;
+function calendar(){
+  const rows = MIC.map(l => `<span class="dim">${esc(l)}</span>`);
+  const unlocked = d => d === 0 || Date.now() >= Date.UTC(2026, 11, d, 5);
+  for (let d = 0; d <= 12; d++){
+    const subs = S.filter(s => s.day === d), best = Math.max(0, ...subs.map(s => s.stars));
+    const w = wave(d, 38), label = pad(d, 2);
+    if (!unlocked(d)) { rows.push(`<span class="dim">${w.replace(/[^ ]/g, ".")}  ${label}</span>`); continue; }
+    const href = d === 0 ? "#/s/advibe-d0" : `#/day/${d}`;
+    const note = d === 0 ? ' <span class="quiet">making of</span>' : ` <span class="quiet">${subs.length} ${subs.length===1?"solve":"solves"}</span>`;
+    rows.push(`<a href="${href}"><span class="wave">${w}</span>  ${label} ${d ? stars(best) : '<span class="star">*</span> '}</a>${note}`);
+  }
+  return `<pre class="cal">${rows.join("\n")}</pre>`;
 }
 
+// ---- leaderboard ----
+let SORT = "words";
+const SORTS = {words: (a,b)=>a.words-b.words || took(a)-took(b), time: (a,b)=>took(a)-took(b) || a.words-b.words};
+function setSort(k){ SORT = k; route(); }
+function board(day){
+  const list = S.filter(s => s.day === day).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
+  const sorter = k => SORT === k ? `<em>[${k}]</em>` : `<a href="javascript:setSort('${k}')">[${k}]</a>`;
+  if (!list.length) return `<p>Nobody has solved Day ${day} by voice yet. <a href="#/prompt">[Be first]</a></p>`;
+  const head = `<span class="quiet">      words    time  stars</span>`;
+  const rows = list.map((s,i)=>`${pad(i+1,3)}) ${pad(s.words.toLocaleString(),6)}  ${pad(dur(took(s)),6)}  ${stars(s.stars)}    <a href="#/s/${s.id}">@${esc(s.user)}</a>${privN(s)?` <span class="quiet">(${privN(s)} hidden)</span>`:""}`);
+  return `<p>Sort by ${sorter("words")} ${sorter("time")}. Stars count first. Then the fewest words spoken wins, or the fastest solve (first word to last).</p>
+   <div class="board">${head}\n${rows.join("\n")}</div>`;
+}
+
+// ---- views ----
 const views = {
- "": () => {
-  const doors = [`<a class="door open zero" href="#/s/advibe-d0">0<small>making of</small></a>`];
-  for (let d=1; d<=12; d++) { const n = S.filter(s=>s.day===d).length;
-    doors.push(d===1 ? `<a class="door open" href="#/board">${d}<small>${n} ${n===1?"solve":"solves"}</small></a>` : `<div class="door">${d}<small>Dec ${d}</small></div>`); }
-  return `<section><h2>🗓️ The calendar</h2><p class="sub">One puzzle a day from Advent of Code. A door opens at midnight US Eastern.</p><div class="cal">${doors.join("")}</div></section>
-   <section><h2>🏆 Day 1 leaderboard</h2><p class="sub">Stars first. Then the fewest words spoken wins, or switch to the fastest solve.</p>${boardHTML(1,5)}</section>
-   <section><h2>📜 Read the transcripts</h2><p class="sub">Every solve is the raw conversation: what they said, what Claude said back.</p>
-   <div class="feed">${[...S].sort((a,b)=>new Date(b.submitted)-new Date(a.submitted)).map(card).join("")}</div></section>`;
- },
- board: () => `<section><h2>🏆 Leaderboard · Day 1</h2><p class="sub">Unlocked ${fmtT(window.UNLOCK[1])}. Stars first, then fewest words spoken (or fastest solve). Time to solve runs from your first word to your last.</p>${boardHTML(1)}</section>
-   <section><h2>How the points work</h2><p class="sub">⭐ one per part · 🗣️ One-Breath: solved with one spoken prompt · 🙈 Blindfold: never opened the code · ⌨️ Keyboard Shame: every key typed counts against you (pasting is free)</p></section>`,
+ "": () => `<p>Advent of Code, said out loud. You solve each puzzle by <em>talking</em> to an AI agent, and the conversation is your solution. Read how everyone talked their way to the stars.</p>
+   ${calendar()}
+   <p>The <em>leaderboard</em> ranks by the fewest words spoken. Want in? Get the <a href="#/prompt">[Prompt]</a>, solve it by voice, then <a href="#/submit">[Submit]</a> your transcript.</p>`,
+ board: () => `<h2 class="day">--- Leaderboard: Day 1 ---</h2>${board(1)}`,
+ day: d => { d = +d; const list = S.filter(s=>s.day===d);
+   return `<h2 class="day">--- Day ${d} ---</h2>${board(d)}<p>Transcripts: ${list.map(s=>`<a href="#/s/${s.id}">[@${esc(s.user)}]</a>`).join(" ")||"none yet"}</p>`; },
  s: id => {
   const s = S.find(x=>x.id===id); if(!s) return "<p>Not found.</p>";
-  const out = []; let tools = [];
-  const flush = () => { if (tools.length) { out.push(`<div class="tools">${tools.map(t=>`<span class="tool">⚙️ ${redact(t)}</span>`).join("")}</div>`); tools = []; } };
+  const out = []; let prevTool = false;
   for (const [who, text, ts] of s.turns) {
-    if (who === "tool") { tools.push(text); continue; }
-    flush(); out.push(`<div class="msg ${who}"><div class="meta">${who==="you"?"@"+s.user+" said":"Claude"} · ${clock(ts)}</div>${who==="claude"?md(text):redact(text)}</div>`);
+    if (who === "tool") { out.push(`<div class="tool"${prevTool?' style="margin-top:-1.2em"':""}>  $ ${redact(text)}</div>`); prevTool = true; continue; }
+    prevTool = false;
+    const tag = who === "you" ? `@${esc(s.user)}` : "claude";
+    out.push(`<div class="turn ${who}"><span class="who">${clock(ts)} ${tag}&gt;</span> ${who==="claude"?md(text):redact(text)}</div>`);
   }
-  flush();
   const p = s.privacy||{}, pk = Object.keys(p);
-  return `<a class="back" href="#/">← all transcripts</a>
-   <div class="rhead"><span class="ava">${s.avatar}</span><div><div class="dim">${s.day?"Day "+s.day:"Day 0 · the making of"} · @${s.user} · ${s.tool}</div><h1>${esc(s.title)}</h1><div>${chips(s)}</div></div></div>
-   <div class="stats">${s.day?`<div class="stat"><b>${stars(s.stars)}</b>stars</div><div class="stat"><b>${sinceUnlock(s)}</b>after unlock</div>`:""}
-    <div class="stat"><b>${dur(new Date(s.submitted)-new Date(s.started))}</b>talking</div>
-    <div class="stat"><b>${s.prompts}</b>things said</div><div class="stat"><b>${s.words}</b>words spoken</div>
-    <div class="stat"><b>${s.keys ?? "?"}</b>keys typed</div><div class="stat"><b>${fmtT(s.submitted)}</b>submitted</div></div>
-   <div class="shield">🛡️ <b>Privacy scan:</b> ${pk.length ? "removed " + pk.map(k=>`${p[k]} × ${k}`).join(", ") + " before posting." : "nothing private found."} The scan looks for keys, tokens, cookies, emails, phone numbers, IP addresses, home-folder paths, and words the author listed.</div>
-   <div class="chat">${out.join("")}</div>`;
+  return `<h2 class="day">--- ${s.day ? "Day " + s.day : "Day 0"}: ${esc(s.title)} ---</h2>
+   <p>by <em>@${esc(s.user)}</em> using ${esc(s.tool)}. ${s.day ? `Stars: ${stars(s.stars)}. ` : ""}Said <em>${s.words.toLocaleString()}</em> words in ${s.prompts} turns over ${dur(took(s))}. Submitted ${fmtT(s.submitted)}.</p>
+   <p class="quiet">Privacy scan: ${pk.length ? "removed " + pk.map(k=>`${p[k]} ${k}`).join(", ") : "nothing private found"}. It looks for keys, tokens, cookies, emails, phone numbers, IP addresses, home-folder paths, and words the author listed. Lines with $ are tools Claude ran; their output is left out.</p>
+   ${out.join("")}
+   <p><a href="#/">[Return to the calendar]</a></p>`;
  },
- submit: () => `<section><h2>🎁 Submit your solve</h2><p class="sub">Your transcript is your solution. You never post code and never post your puzzle input.</p>
-   <blockquote>"There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists. … I just talk to Composer with SuperWhisper so I barely even touch the keyboard."<br><small>— <a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, Feb 2, 2025</a></small></blockquote>
-   <h2 style="margin-top:32px">📋 The prompt</h2><p class="sub">Save it as <code>CLAUDE.md</code> in your Advent of Code folder. Say "learn mode" if you want to learn, "vibe mode" if you want stars, and "submit it" when you are done.</p>
-   <div class="promptbox"><button onclick="navigator.clipboard.writeText(window.PROMPT);this.textContent='Copied ✓'">Copy</button><pre>${esc(window.PROMPT)}</pre></div>
-   <p class="sub" style="margin-top:10px">Learn mode came from Day 1: Claude kept putting hints after its questions, and the person had to stop reading halfway to not get spoiled. <a href="#/s/advibe-d1">Read that transcript.</a></p>
-   <h2 style="margin-top:32px">🚀 How to submit</h2>
-   <div class="steps" style="margin-top:12px">
-    <div class="step"><b>Clone the repo once:</b> <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code></div>
-    <div class="step"><b>Talk, don't type.</b> Put the prompt in your Advent of Code folder as <code>CLAUDE.md</code>. Use any dictation app with Claude Code or another agent.</div>
-    <div class="step"><b>Optional: list your private words</b> in <code>~/advibe-of-code/.privacy-words</code> (your name, street, company). That file never leaves your machine.</div>
-    <div class="step"><b>Say "submit it".</b> Your agent exports the session to <code>submissions/&lt;your-login&gt;-d&lt;day&gt;.json</code>, runs the privacy scan, and shows you the report. Nothing goes out until you say yes.</div>
-    <div class="step"><b>Say yes.</b> It opens a pull request on <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/pulls">GitHub</a>. A check runs the privacy scan again and makes sure you only submit as yourself. When it is merged, the site rebuilds and you are on the board.</div>
-   </div></section>`
+ prompt: () => `<h2 class="day">--- The Prompt ---</h2>
+   <p>Save this as <code>CLAUDE.md</code> in your Advent of Code folder. Say <em>learn mode</em> if you want to learn, <em>vibe mode</em> if you want stars, and <em>submit it</em> when you are done. <a href="javascript:copyPrompt()" id="copy">[Copy]</a> <a href="prompt.md">[Raw]</a></p>
+   <pre class="prompt">${esc(window.PROMPT || "")}</pre>`,
+ submit: () => `<h2 class="day">--- Submit ---</h2>
+   <p>Your transcript is your solution. You never post code, and you never post your puzzle input.</p>
+   <ol>
+    <li>Clone the repo once: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code></li>
+    <li>Put the <a href="#/prompt">[Prompt]</a> in your Advent of Code folder as <code>CLAUDE.md</code>. Talk to your agent with any dictation app.</li>
+    <li>Optional: list your private words (name, street, company) in <code>~/advibe-of-code/.privacy-words</code>. That file never leaves your machine.</li>
+    <li>Say <em>submit it</em>. Your agent writes <code>submissions/&lt;login&gt;-d&lt;day&gt;.json</code>, runs the privacy scan, and shows you the report. Nothing goes out until you say yes.</li>
+    <li>Say <em>yes</em>. It opens a <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/pulls">[pull request]</a>. A check runs the scan again and makes sure you only submit as yourself. Merged means you are on the board.</li>
+   </ol>`
 };
-
+function copyPrompt(){ navigator.clipboard.writeText(window.PROMPT||""); $("#copy").textContent = "[Copied]"; }
 function route(){
   const [, r="", arg] = location.hash.split("/");
   $("#app").innerHTML = (views[r]||views[""])(arg);
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.r === r && (r !== "s" || arg === "advibe-d0")));
-  if (r) document.querySelector(".wrap").scrollIntoView({behavior:"smooth"});
+  scrollTo(0,0);
 }
 addEventListener("hashchange", route); route();
-$("#lights").innerHTML = '<span class="bulb"></span>'.repeat(18);
-$("#snow").innerHTML = Array.from({length:40},()=>`<span class="flake" style="left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s">❄</span>`).join("");
 </script>
 </body></html>
