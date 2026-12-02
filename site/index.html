@@ -3,47 +3,48 @@
 <title>Advibe of Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" type="text/markdown" href="index.md">
-<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-body{background:#0f0f23;color:#ccc;font:300 14pt/1.45 "Source Code Pro",monospace;margin:0;padding:0 1em}
-a{color:#009900;text-decoration:none}a:hover{color:#99ff99}
+:root{--bg:#1a1320;--fg:#eadfce;--mut:#8f8296;--link:#ff7a59;--hi:#ffb199;--wave:#5ee0d0;--note:#ff9ec7;--line:#3a2d42}
+body{background:var(--bg);color:var(--fg);font:300 13.5pt/1.5 "JetBrains Mono",ui-monospace,monospace;margin:0;padding:0 1.2em}
+a{color:var(--link);text-decoration:none}a:hover{color:var(--hi);text-decoration:underline}
 h1,h2{font-size:1em;font-weight:normal}
-pre,code{font-family:"Source Code Pro",monospace}
-header{white-space:nowrap;margin:1em 0 2em}
-header h1{display:inline-block;margin:0;padding-right:1em}
-header h1 a,header h1 span{color:#00cc00;text-shadow:0 0 2px #00cc00,0 0 5px #00cc00}
-header h1 a:hover{color:#99ff99}
-header .wrap{opacity:.33}
-header nav{display:inline-block}header nav a{padding:0 .5em}
+pre,code{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{margin:1.2em 0 2.2em;border-bottom:1px dashed var(--line);padding-bottom:.8em}
+header .title{font-weight:700;color:var(--link);letter-spacing:.02em}
+header .title .rings{color:var(--wave);font-weight:300}
+header nav{margin-top:.3em}header nav a{margin-right:1.1em}
+header .unofficial{color:var(--mut);font-size:.8em;margin-top:.4em}
 main{max-width:52em}
-em{color:#fff;font-style:normal;text-shadow:0 0 5px #fff}
-.star{color:#ffff66}.star.no{color:#333340}
-.quiet{opacity:.5}
-.dim{color:#333340}
-code{background:#10101a;outline:1px solid #333340;padding:0 2px}
-h2.day{color:#fff;margin:1.5em 0 1em}
+em{color:#fff;font-style:normal;font-weight:400;border-bottom:1px solid var(--link)}
+.star{color:var(--note)}.star.no{color:var(--line)}
+.quiet{color:var(--mut)}
+.dim{color:var(--line)}
+code{background:#241b2b;border:1px solid var(--line);border-radius:3px;padding:0 4px}
+h2.day{color:var(--hi);font-weight:700;margin:1.5em 0 1em}
 pre.cal{line-height:1.2;margin:0 0 2em}
-.wave{color:#00cc00;text-shadow:0 0 4px #00cc00}
-.board{white-space:pre;line-height:1.5}
-.you{color:#99ff99}
-.you .who{color:#00cc00}
-.claude .who{color:#7f7f99}
+.wave{color:var(--wave)}
+.board{white-space:pre;line-height:1.6}
+.you{color:var(--fg)}
+.you .who{color:var(--link);font-weight:700}
+.claude{color:#cfc4d6}.claude .who{color:var(--wave)}
 .turn{margin:0 0 1.2em;white-space:pre-wrap;overflow-wrap:anywhere}
-.tool{opacity:.45;margin:0 0 1.2em;white-space:pre-wrap}
-.redact{color:#cc99ff}
-.q{color:#ffff99}
-pre.prompt{white-space:pre-wrap;color:#ccc;border-left:1px solid #333340;padding-left:1em}
+.tool{color:var(--mut);margin:0 0 1.2em;white-space:pre-wrap}
+.redact{color:#1a1320;background:var(--note);padding:0 3px}
+.q{color:var(--note)}
+pre.prompt{white-space:pre-wrap;color:var(--fg);border-left:2px solid var(--link);padding-left:1em}
 ol{padding-left:2em}li{margin:.4em 0}
-footer{margin:3em 0 2em;font-size:.8em}
-@media(max-width:700px){body{font-size:11pt}header{white-space:normal}}
+footer{margin:3em 0 2em;font-size:.8em;border-top:1px dashed var(--line);padding-top:1em}
+@media(max-width:700px){body{font-size:11pt}}
 </style></head>
 <body>
 <header>
- <div><h1><a href="#/">Advibe of Code</a></h1><nav><a href="#/">[Calendar]</a><a href="#/board">[Leaderboard]</a><a href="#/prompt">[Prompt]</a><a href="#/submit">[Submit]</a><a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">[GitHub]</a></nav></div>
- <div><h1><span class="wrap">  ~$ say </span><a href="#/">2026</a></h1><nav><a href="#/s/advibe-d0">[Making of]</a></nav></div>
+ <div class="title"><span class="rings">((( </span>advibe of code<span class="rings"> )))</span> <span class="quiet" style="font-weight:300">~$ say 2026</span></div>
+ <nav><a href="#/">/calendar</a><a href="#/board">/leaderboard</a><a href="#/prompt">/prompt</a><a href="#/submit">/submit</a><a href="#/s/advibe-d0">/making-of</a><a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">/github</a></nav>
+ <div class="unofficial">unofficial fan project · not affiliated with or endorsed by Advent of Code</div>
 </header>
 <main id="app"></main>
-<footer class="quiet">Advibe of Code is a fan project and is not part of <a href="https://adventofcode.com">Advent of Code</a>. Do the puzzles there. Puzzle inputs are never posted here.<br>
+<footer class="quiet">Advibe of Code is an unofficial fan project. It is not part of, affiliated with, or endorsed by <a href="https://adventofcode.com">Advent of Code</a>. Do the puzzles there. Puzzle inputs are never posted here.<br>
 "...forget that the code even exists." <a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, 2025</a></footer>
 <script src="data.js"></script>
 <script>
@@ -60,7 +61,7 @@ const fmtT = iso => new Date(iso).toLocaleString(undefined,{month:"short",day:"n
 const clock = iso => new Date(iso).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hour12:false});
 const took = s => new Date(s.submitted) - new Date(s.started);
 const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0") + "m"; };
-const stars = n => `<span class="star">${"*".repeat(n)}</span><span class="star no">${"*".repeat(2-n)}</span>`;
+const stars = n => `<span class="star">${"♪".repeat(n)}</span><span class="star no">${"♪".repeat(2-n)}</span>`;
 const pad = (s, n) => String(s).padStart(n);
 const privN = s => Object.values(s.privacy||{}).reduce((a,b)=>a+b,0);
 
@@ -88,7 +89,7 @@ function calendar(){
     if (!unlocked(d)) { rows.push(`<span class="dim">${w.replace(/[^ ]/g, ".")}  ${label}</span>`); continue; }
     const href = d === 0 ? "#/s/advibe-d0" : `#/day/${d}`;
     const note = d === 0 ? ' <span class="quiet">making of</span>' : ` <span class="quiet">${subs.length} ${subs.length===1?"solve":"solves"}</span>`;
-    rows.push(`<a href="${href}"><span class="wave">${w}</span>  ${label} ${d ? stars(best) : '<span class="star">*</span> '}</a>${note}`);
+    rows.push(`<a href="${href}"><span class="wave">${w}</span>  ${label} ${d ? stars(best) : '<span class="star">♪</span> '}</a>${note}`);
   }
   return `<pre class="cal">${rows.join("\n")}</pre>`;
 }
@@ -99,11 +100,11 @@ const SORTS = {words: (a,b)=>a.words-b.words || took(a)-took(b), time: (a,b)=>to
 function setSort(k){ SORT = k; route(); }
 function board(day){
   const list = S.filter(s => s.day === day).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
-  const sorter = k => SORT === k ? `<em>[${k}]</em>` : `<a href="javascript:setSort('${k}')">[${k}]</a>`;
-  if (!list.length) return `<p>Nobody has solved Day ${day} by voice yet. <a href="#/prompt">[Be first]</a></p>`;
+  const sorter = k => SORT === k ? `<em>${k}</em>` : `<a href="javascript:setSort('${k}')">${k}</a>`;
+  if (!list.length) return `<p>Nobody has solved Day ${day} by voice yet. <a href="#/prompt">/prompt</a></p>`;
   const head = `<span class="quiet">      words    time  stars</span>`;
   const rows = list.map((s,i)=>`${pad(i+1,3)}) ${pad(s.words.toLocaleString(),6)}  ${pad(dur(took(s)),6)}  ${stars(s.stars)}    <a href="#/s/${s.id}">@${esc(s.user)}</a>${privN(s)?` <span class="quiet">(${privN(s)} hidden)</span>`:""}`);
-  return `<p>Sort by ${sorter("words")} ${sorter("time")}. Stars count first. Then the fewest words spoken wins, or the fastest solve (first word to last).</p>
+  return `<p>Sort by ${sorter("words")} ${sorter("time")}. Stars (♪) count first: one per puzzle part you solved on Advent of Code. Then the fewest words spoken wins, or the fastest solve (first word to last).</p>
    <div class="board">${head}\n${rows.join("\n")}</div>`;
 }
 
@@ -111,10 +112,10 @@ function board(day){
 const views = {
  "": () => `<p>Advent of Code, said out loud. You solve each puzzle by <em>talking</em> to an AI agent, and the conversation is your solution. Read how everyone talked their way to the stars.</p>
    ${calendar()}
-   <p>The <em>leaderboard</em> ranks by the fewest words spoken. Want in? Get the <a href="#/prompt">[Prompt]</a>, solve it by voice, then <a href="#/submit">[Submit]</a> your transcript.</p>`,
- board: () => `<h2 class="day">--- Leaderboard: Day 1 ---</h2>${board(1)}`,
+   <p>The <em>leaderboard</em> ranks by the fewest words spoken. Want in? Get the <a href="#/prompt">/prompt</a>, solve it by voice, then <a href="#/submit">/submit</a> your transcript.</p>`,
+ board: () => `<h2 class="day">» Leaderboard: Day 1</h2>${board(1)}`,
  day: d => { d = +d; const list = S.filter(s=>s.day===d);
-   return `<h2 class="day">--- Day ${d} ---</h2>${board(d)}<p>Transcripts: ${list.map(s=>`<a href="#/s/${s.id}">[@${esc(s.user)}]</a>`).join(" ")||"none yet"}</p>`; },
+   return `<h2 class="day">» Day ${d}</h2>${board(d)}<p>Transcripts: ${list.map(s=>`<a href="#/s/${s.id}">@${esc(s.user)}</a>`).join(" ")||"none yet"}</p>`; },
  s: id => {
   const s = S.find(x=>x.id===id); if(!s) return "<p>Not found.</p>";
   const out = []; let prevTool = false;
@@ -125,26 +126,26 @@ const views = {
     out.push(`<div class="turn ${who}"><span class="who">${clock(ts)} ${tag}&gt;</span> ${who==="claude"?md(text):redact(text)}</div>`);
   }
   const p = s.privacy||{}, pk = Object.keys(p);
-  return `<h2 class="day">--- ${s.day ? "Day " + s.day : "Day 0"}: ${esc(s.title)} ---</h2>
+  return `<h2 class="day">» ${s.day ? "Day " + s.day : "Day 0"}: ${esc(s.title)}</h2>
    <p>by <em>@${esc(s.user)}</em> using ${esc(s.tool)}. ${s.day ? `Stars: ${stars(s.stars)}. ` : ""}Said <em>${s.words.toLocaleString()}</em> words in ${s.prompts} turns over ${dur(took(s))}. Submitted ${fmtT(s.submitted)}.</p>
-   <p class="quiet">Privacy scan: ${pk.length ? "removed " + pk.map(k=>`${p[k]} ${k}`).join(", ") : "nothing private found"}. It looks for keys, tokens, cookies, emails, phone numbers, IP addresses, home-folder paths, and words the author listed. Lines with $ are tools Claude ran; their output is left out.</p>
+   <p class="quiet">Privacy scan: ${pk.length ? "removed " + pk.map(k=>`${p[k]} ${k}${p[k]>1?(k.endsWith("s")?"es":"s"):""}`).join(", ") : "nothing private found"}. It looks for keys, tokens, cookies, emails, phone numbers, IP addresses, home-folder paths, and words the author listed. Lines with $ are tools Claude ran; their output is left out.</p>
    ${out.join("")}
-   <p><a href="#/">[Return to the calendar]</a></p>`;
+   <p><a href="#/">← /calendar</a></p>`;
  },
- prompt: () => `<h2 class="day">--- The Prompt ---</h2>
-   <p>Save this as <code>CLAUDE.md</code> in your Advent of Code folder. Say <em>learn mode</em> if you want to learn, <em>vibe mode</em> if you want stars, and <em>submit it</em> when you are done. <a href="javascript:copyPrompt()" id="copy">[Copy]</a> <a href="prompt.md">[Raw]</a></p>
+ prompt: () => `<h2 class="day">» The Prompt</h2>
+   <p>Save this as <code>CLAUDE.md</code> in your Advent of Code folder. Say <em>learn mode</em> if you want to learn, <em>vibe mode</em> if you want stars, and <em>submit it</em> when you are done. <a href="javascript:copyPrompt()" id="copy">copy</a> <a href="prompt.md">raw</a></p>
    <pre class="prompt">${esc(window.PROMPT || "")}</pre>`,
- submit: () => `<h2 class="day">--- Submit ---</h2>
+ submit: () => `<h2 class="day">» Submit</h2>
    <p>Your transcript is your solution. You never post code, and you never post your puzzle input.</p>
    <ol>
     <li>Clone the repo once: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code></li>
-    <li>Put the <a href="#/prompt">[Prompt]</a> in your Advent of Code folder as <code>CLAUDE.md</code>. Talk to your agent with any dictation app.</li>
+    <li>Put the <a href="#/prompt">/prompt</a> in your Advent of Code folder as <code>CLAUDE.md</code>. Talk to your agent with any dictation app.</li>
     <li>Optional: list your private words (name, street, company) in <code>~/advibe-of-code/.privacy-words</code>. That file never leaves your machine.</li>
     <li>Say <em>submit it</em>. Your agent writes <code>submissions/&lt;login&gt;-d&lt;day&gt;.json</code>, runs the privacy scan, and shows you the report. Nothing goes out until you say yes.</li>
-    <li>Say <em>yes</em>. It opens a <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/pulls">[pull request]</a>. A check runs the scan again and makes sure you only submit as yourself. Merged means you are on the board.</li>
+    <li>Say <em>yes</em>. It opens a <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io/pulls">pull request</a>. A check runs the scan again and makes sure you only submit as yourself. Merged means you are on the board.</li>
    </ol>`
 };
-function copyPrompt(){ navigator.clipboard.writeText(window.PROMPT||""); $("#copy").textContent = "[Copied]"; }
+function copyPrompt(){ navigator.clipboard.writeText(window.PROMPT||""); $("#copy").textContent = "copied ✓"; }
 function route(){
   const [, r="", arg] = location.hash.split("/");
   $("#app").innerHTML = (views[r]||views[""])(arg);
