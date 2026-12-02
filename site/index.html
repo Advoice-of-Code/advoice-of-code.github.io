@@ -15,8 +15,7 @@ main{max-width:760px;margin:0 auto;padding:48px 20px 20px;text-align:center}
 /* title: one color per letter, bouncing */
 h1.px{font-size:clamp(26px,6vw,46px);margin:0 0 18px;letter-spacing:2px}
 h1 a{color:inherit}
-h1 span{display:inline-block;animation:bob 1.6s ease-in-out infinite;text-shadow:3px 3px 0 #000}
-@keyframes bob{50%{transform:translateY(-6px)}}
+h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .hook{font-size:20px;margin:0 0 40px}.hook b{color:var(--mint)}
 
 /* high scores */
@@ -86,7 +85,7 @@ const took = s => new Date(s.submitted) - new Date(s.started);
 const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0"); };
 const notes = n => `<span class="note">${"♪".repeat(n)}</span><span class="note no">${"♪".repeat(2-n)}</span>`;
 const COLORS = ["--pink","--yellow","--mint","--cyan","--orange"];
-const title = "ADVIBE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span style="color:var(${COLORS[i%5]});animation-delay:${i*.08}s">${c}</span>`).join("");
+const title = "ADVIBE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span style="color:var(${COLORS[i%5]})">${c}</span>`).join("");
 
 let SORT = "words";
 const SORTS = {words:(a,b)=>a.words-b.words || took(a)-took(b), time:(a,b)=>took(a)-took(b) || a.words-b.words};
