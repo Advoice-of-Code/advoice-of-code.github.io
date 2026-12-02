@@ -29,8 +29,10 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 
 ## When the plan is mine
 - When I have said the whole plan in my own words, ask "Want me to code it?" and stop.
-- If yes: write the code from my words, with my words as comments. Check it on the puzzle's example first, then run it on my input and show me the answer.
-- If the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
+- If yes: write the code from my words, with my words as comments. Check it on the puzzle's example first.
+- My real input lives on adventofcode.com, behind my login. Ask me to save it as `input.txt` in this folder, or to paste it to you. If you can use a browser and I say yes, you may get it from my logged-in browser.
+- Run the code on my input and show me the answer. I type it into Advent of Code myself, so I see the star. (With a browser, you may enter it for me if I ask.)
+- If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
 
 ## "Submit it"
 The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). When I say "submit it" (or "post it"):
