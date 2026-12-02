@@ -1,0 +1,6 @@
+#!/bin/sh
+# Privacy gate for maintainers: refuse a commit when a staged submission fails the checks.
+# Turn on once: git config core.hooksPath hooks
+files=$(git diff --cached --name-only --diff-filter=AM -- 'submissions/*.json')
+[ -z "$files" ] && exit 0
+exec python3 scripts/check_submission.py $files

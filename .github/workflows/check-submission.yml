@@ -1,0 +1,19 @@
+name: Check submission
+on: pull_request
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Only submissions/ may change
+        run: |
+          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "$changed"
+          bad=$(echo "$changed" | grep -v '^submissions/[A-Za-z0-9_-]*-d[0-9]*\.json$' || true)
+          if [ -n "$bad" ]; then echo "::error::A submission PR may only add submissions/<github-login>-d<day>.json. Other files: $bad"; exit 1; fi
+          echo "$changed" > changed.txt
+      - name: Check format, author and privacy
+        env: { PR_AUTHOR: "${{ github.event.pull_request.user.login }}" }
+        run: python3 scripts/check_submission.py --author "$PR_AUTHOR" $(cat changed.txt)

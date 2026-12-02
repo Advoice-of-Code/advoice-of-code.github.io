@@ -1,0 +1,231 @@
+[
+ {
+  "id": "jinglebytes-d1",
+  "user": "jinglebytes",
+  "avatar": "🦌",
+  "day": 1,
+  "stars": 2,
+  "keys": 0,
+  "tool": "Claude Code + SuperWhisper",
+  "title": "It counted the last line twice",
+  "badges": [
+   "blindfold"
+  ],
+  "turns": [
+   [
+    "you",
+    "Okay, grab today's input and solve part one. Just print the answer, nothing else."
+   ],
+   [
+    "tool",
+    "Bash: Download today's puzzle input"
+   ],
+   [
+    "tool",
+    "Write: solve.py"
+   ],
+   [
+    "tool",
+    "Bash: Run part one"
+   ],
+   [
+    "claude",
+    "Part one: 1834662"
+   ],
+   [
+    "you",
+    "It says that's too high."
+   ],
+   [
+    "tool",
+    "Bash: Check the input for blank lines"
+   ],
+   [
+    "claude",
+    "Found it. The file ends with an empty line and I read it as a zero row, so the last group was counted twice. Fixed. New answer: 1834021"
+   ],
+   [
+    "you",
+    "Gold star. Part two is the same thing but you only count it when the number shows up in both lists."
+   ],
+   [
+    "tool",
+    "Edit: solve.py"
+   ],
+   [
+    "tool",
+    "Bash: Run part two"
+   ],
+   [
+    "claude",
+    "Part two: 26859182"
+   ],
+   [
+    "you",
+    "Two stars. Thank you, elf."
+   ]
+  ],
+  "started": "2026-12-01T05:02:10Z",
+  "submitted": "2026-12-01T05:13:40Z"
+ },
+ {
+  "id": "snowmode-d1",
+  "user": "snowmode",
+  "avatar": "⛄",
+  "day": 1,
+  "stars": 2,
+  "keys": 0,
+  "tool": "Claude Code + macOS Dictation",
+  "title": "One breath, two stars",
+  "badges": [
+   "onebreath",
+   "blindfold"
+  ],
+  "turns": [
+   [
+    "you",
+    "Read today's puzzle from the site, solve both parts, check against the example first, and only show me the two answers."
+   ],
+   [
+    "tool",
+    "WebFetch: adventofcode.com day 1"
+   ],
+   [
+    "tool",
+    "Write: day01.py"
+   ],
+   [
+    "tool",
+    "Bash: Run on the example"
+   ],
+   [
+    "tool",
+    "Bash: Run on the real input"
+   ],
+   [
+    "claude",
+    "The example gives 11 and 31, which match the puzzle.\n\nPart one: 2066446\nPart two: 24931009"
+   ]
+  ],
+  "started": "2026-12-01T05:00:31Z",
+  "submitted": "2026-12-01T05:04:52Z"
+ },
+ {
+  "id": "okcomputer-d1",
+  "user": "ok_computer",
+  "avatar": "🤖",
+  "day": 1,
+  "stars": 1,
+  "keys": 7,
+  "tool": "Cursor + Wispr Flow",
+  "title": "The dictation heard 'sort' as 'sword'",
+  "badges": [
+   "shame"
+  ],
+  "turns": [
+   [
+    "you",
+    "Sword both lists and pair them up smallest to smallest."
+   ],
+   [
+    "claude",
+    "I'm not sure what \"sword\" means here. Do you mean sort?"
+   ],
+   [
+    "you",
+    "Yes. Sort. S O R T."
+   ],
+   [
+    "tool",
+    "Write: main.rs"
+   ],
+   [
+    "tool",
+    "Bash: cargo run"
+   ],
+   [
+    "claude",
+    "Part one: 1110981"
+   ],
+   [
+    "you",
+    "Part two. Similarity score. Times the count."
+   ],
+   [
+    "claude",
+    "Can you say a bit more? Times the count of what?"
+   ],
+   [
+    "you",
+    "Ugh. Of how many times the left number is in the right list."
+   ],
+   [
+    "tool",
+    "Edit: main.rs"
+   ],
+   [
+    "tool",
+    "Bash: cargo run"
+   ],
+   [
+    "claude",
+    "Part two: 24869388. The site said this was wrong, so I checked: I parsed the numbers as u16 and two of them overflowed. Switched to u64. New answer: 24869588"
+   ],
+   [
+    "you",
+    "(typed) ok"
+   ]
+  ],
+  "started": "2026-12-01T05:20:05Z",
+  "submitted": "2026-12-01T05:58:12Z"
+ },
+ {
+  "id": "mittens-d1",
+  "user": "mittens",
+  "avatar": "🧤",
+  "day": 1,
+  "stars": 1,
+  "keys": 0,
+  "tool": "Claude Code + vWhisper",
+  "title": "Part two got away",
+  "badges": [
+   "blindfold"
+  ],
+  "turns": [
+   [
+    "you",
+    "Hi. I've never coded. The puzzle has two columns of numbers. Can you make it add up the gaps between them, smallest with smallest?"
+   ],
+   [
+    "tool",
+    "Write: gaps.py"
+   ],
+   [
+    "tool",
+    "Bash: python3 gaps.py"
+   ],
+   [
+    "claude",
+    "Done. I sorted each column, lined them up, and added the gaps. Answer: 1579939"
+   ],
+   [
+    "you",
+    "Oh my god it worked. Okay part two wants a similarity score?"
+   ],
+   [
+    "claude",
+    "Sure. I need the exact rule from the puzzle. Can you read me that paragraph?"
+   ],
+   [
+    "you",
+    "I'll come back after dinner. Can you email me the answer at mittens.knits@example.com so I don't lose it?"
+   ],
+   [
+    "claude",
+    "I can't send email, but the answer is saved in answer.txt next to gaps.py. It will be there when you come back."
+   ]
+  ],
+  "started": "2026-12-01T12:40:00Z",
+  "submitted": "2026-12-01T13:02:30Z"
+ }
+]

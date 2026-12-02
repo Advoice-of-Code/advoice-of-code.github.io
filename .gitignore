@@ -1,0 +1,21 @@
+.env
+input.txt
+.privacy-words
+__pycache__/
+.DS_Store
+# made by scripts/build_site.py (GitHub Actions builds them on every merge)
+site/data.js
+site/index.md
+site/llms.txt
+site/prompt.md
+site/index.cute.html
+# local only
+days/
+mockup/
+/index.html
+/transcript.html
+scripts/render_page.py
+scripts/transcript.template.html
+# your Day 1 goes in by pull request, not straight onto main
+submissions/advibe-d1.json
+submissions/titojankowski-d1.json
