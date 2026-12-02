@@ -3,123 +3,143 @@
 <title>Advibe of Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" type="text/markdown" href="index.md">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1a1320;--fg:#eadfce;--mut:#8f8296;--link:#ff7a59;--hi:#ffb199;--wave:#5ee0d0;--note:#ff9ec7;--line:#3a2d42}
-body{background:var(--bg);color:var(--fg);font:300 13.5pt/1.5 "JetBrains Mono",ui-monospace,monospace;margin:0;padding:0 1.2em}
-a{color:var(--link);text-decoration:none}a:hover{color:var(--hi);text-decoration:underline}
-h1,h2{font-size:1em;font-weight:normal}
-pre,code{font-family:"JetBrains Mono",ui-monospace,monospace}
-header{margin:1.2em 0 2.2em;border-bottom:1px dashed var(--line);padding-bottom:.8em}
-header .title{font-weight:700;color:var(--link);letter-spacing:.02em}
-header .title .rings{color:var(--wave);font-weight:300}
-header nav{margin-top:.3em}header nav a{margin-right:1.1em}
-header .unofficial{color:var(--mut);font-size:.8em;margin-top:.4em}
-main{max-width:52em}
-em{color:#fff;font-style:normal;font-weight:400;border-bottom:1px solid var(--link)}
-.star{color:var(--note)}.star.no{color:var(--line)}
-.quiet{color:var(--mut)}
-.dim{color:var(--line)}
-code{background:#241b2b;border:1px solid var(--line);border-radius:3px;padding:0 4px}
-h2.day{color:var(--hi);font-weight:700;margin:1.5em 0 1em}
-pre.cal{line-height:1.2;margin:0 0 2em}
-.wave{color:var(--wave)}
-.board{white-space:pre;line-height:1.6}
-.hi{color:var(--hi);font-weight:700}
-.you{color:var(--fg)}
-.you .who{color:var(--link);font-weight:700}
-.claude{color:#cfc4d6}.claude .who{color:var(--wave)}
-.turn{margin:0 0 1.2em;white-space:pre-wrap;overflow-wrap:anywhere}
-.tool{color:var(--mut);margin:0 0 1.2em;white-space:pre-wrap}
-.redact{color:#1a1320;background:var(--note);padding:0 3px}
-.q{color:var(--note)}
-pre.prompt{white-space:pre-wrap;color:var(--fg);border-left:2px solid var(--link);padding-left:1em}
-summary{cursor:pointer;color:var(--link)}summary:hover{color:var(--hi)}
-ol{padding-left:2em}li{margin:.4em 0}
-footer{margin:3em 0 2em;font-size:.8em;border-top:1px dashed var(--line);padding-top:1em}
-@media(max-width:700px){body{font-size:11pt}}
+:root{--bg:#160b33;--pink:#ff3ea5;--yellow:#ffe14d;--mint:#3dffb5;--cyan:#38d9ff;--orange:#ff8a3d;--fg:#f3ecff;--mut:#8f7fbf;--line:#3b2a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle at 50% -20%,#3a1580 0,transparent 60%) no-repeat;color:var(--fg);font:16px/1.5 "Space Mono",ui-monospace,monospace;min-height:100vh}
+a{color:var(--cyan);text-decoration:none}a:hover{color:var(--yellow)}
+.px{font-family:"Press Start 2P",monospace;font-weight:normal;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:48px 20px 20px;text-align:center}
+
+/* title: one color per letter, bouncing */
+h1.px{font-size:clamp(26px,6vw,46px);margin:0 0 18px;letter-spacing:2px}
+h1 a{color:inherit}
+h1 span{display:inline-block;animation:bob 1.6s ease-in-out infinite;text-shadow:3px 3px 0 #000}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hook{font-size:20px;margin:0 0 40px}.hook b{color:var(--mint)}
+
+/* high scores */
+.hs{border:4px solid var(--pink);box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--cyan),0 0 40px #ff3ea566;padding:26px 18px 18px;margin:0 auto 34px;background:#0d0622}
+.hs h2{font-size:18px;color:var(--yellow);margin:0 0 6px;text-shadow:2px 2px 0 var(--pink)}
+.sort{font-size:13px;color:var(--mut);margin-bottom:18px}
+.sort button{font:inherit;background:none;border:0;color:var(--mut);cursor:pointer;padding:2px 6px}
+.sort button.on{color:var(--bg);background:var(--mint)}
+.hs .day{font-size:11px;color:var(--cyan);margin:14px 0 8px;text-align:left}
+.row{display:grid;grid-template-columns:52px 1fr 90px 70px 54px;align-items:center;padding:8px 6px;font-size:17px;text-align:left;color:var(--fg)}
+.row:hover{background:#ffffff10;color:var(--fg)}
+.row .r{font-family:"Press Start 2P";font-size:12px}
+.row:nth-of-type(1) .r{color:var(--yellow)}.row:nth-of-type(2) .r{color:var(--cyan)}.row:nth-of-type(3) .r{color:var(--orange)}
+.row .n{color:var(--pink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .w,.row .t{text-align:right;font-variant-numeric:tabular-nums}
+.row .s{text-align:right;letter-spacing:2px}
+.head{font-size:10px;color:var(--mut);padding:0 6px 4px}.head span{font-family:"Press Start 2P"}
+.note{color:var(--yellow)}.note.no{color:var(--line)}
+.empty{color:var(--mut);padding:20px}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+
+/* buttons */
+.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{font-family:"Press Start 2P";font-size:12px;padding:16px 18px;border:0;cursor:pointer;color:var(--bg);background:var(--yellow);box-shadow:0 6px 0 #b8941a;transition:transform .08s}
+.btn.alt{background:var(--mint);box-shadow:0 6px 0 #1fa877}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8941a}
+.how{max-width:520px;margin:18px auto 0;text-align:left;display:none;font-size:15px}
+.how.open{display:block}
+.how ol{padding-left:1.4em}.how li{margin:8px 0}
+code{background:#ffffff14;padding:1px 6px;border-radius:3px;font-size:.9em}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 20px 30px}
+footer a{color:var(--mut);text-decoration:underline}
+
+/* transcript */
+.read{max-width:760px;margin:0 auto;padding:32px 20px;text-align:left}
+.read h2{font-size:15px;color:var(--yellow);line-height:1.8}
+.meta{color:var(--mut);font-size:14px;margin-bottom:28px}.meta b{color:var(--fg)}
+.turn{margin:0 0 14px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:4px;max-width:88%}
+.turn.you{background:#ff3ea522;border-left:4px solid var(--pink);margin-left:auto}
+.turn.claude{background:#38d9ff14;border-left:4px solid var(--cyan)}
+.turn .who{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.you .who{color:var(--pink)}.claude .who{color:var(--cyan)}
+.turn em{color:var(--yellow);font-style:normal;font-weight:700}
+.tool{color:var(--mut);font-size:13px;margin:-6px 0 14px 4px}
+.redact{background:var(--yellow);color:var(--bg);padding:0 4px;font-weight:700}
+.q{color:var(--mint)}
+.back{display:inline-block;margin-bottom:20px}
+@media(max-width:560px){.row{grid-template-columns:40px 1fr 70px 50px;font-size:15px}.row .t{display:none}.head .t{display:none}}
 </style></head>
 <body>
-<header>
- <div class="title"><a href="#/" style="color:inherit;text-decoration:none"><span class="rings">((( </span>advibe of code<span class="rings"> )))</span></a> <span class="quiet" style="font-weight:300">~$ say 2026</span></div>
- <div class="unofficial">unofficial fan project · not affiliated with or endorsed by Advent of Code</div>
-</header>
-<main id="app"></main>
-<footer class="quiet"><a href="#/s/advibe-d0">making of</a> (the conversation that built this site) · <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">github</a><br>
-Advibe of Code is an unofficial fan project. It is not part of, affiliated with, or endorsed by <a href="https://adventofcode.com">Advent of Code</a>. Do the puzzles there. Puzzle inputs are never posted here.<br>
-"...forget that the code even exists." <a href="https://x.com/karpathy/status/1886192184808149383">Andrej Karpathy, 2025</a></footer>
+<div id="app"></div>
+<footer><a href="#/s/advibe-d0">making of</a> · <a href="https://github.com/Advibe-of-Code/advibe-of-code.github.io">github</a> · unofficial fan project, not part of <a href="https://adventofcode.com">Advent of Code</a></footer>
 <script src="data.js"></script>
 <script>
 const S = window.SUBMISSIONS || [], $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const redact = t => esc(t).replace(/\[(email|phone|secret|ip|redacted|private key)\]/g, '<span class="redact" title="removed by the privacy scan">[$1]</span>');
+const redact = t => esc(t).replace(/\[(email|phone|secret|ip|redacted|private key)\]/g, '<span class="redact" title="hidden by the privacy scan">$1</span>');
 const md = t => redact(t)
   .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>')
   .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank">$2</a>')
   .replace(/\*\*([^*]+)\*\*/g, "<em>$1</em>")
   .replace(/`([^`]+)`/g, "<code>$1</code>")
   .replace(/^&gt; (.*)$/gm, '<span class="q">$1</span>');
-const fmtT = iso => new Date(iso).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
-const clock = iso => new Date(iso).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hour12:false});
+const clock = iso => new Date(iso).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+const day = iso => new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"});
 const took = s => new Date(s.submitted) - new Date(s.started);
-const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0") + "m"; };
-const stars = n => `<span class="star">${"♪".repeat(n)}</span><span class="star no">${"♪".repeat(2-n)}</span>`;
-const pad = (s, n) => String(s).padStart(n);
-const privN = s => Object.values(s.privacy||{}).reduce((a,b)=>a+b,0);
+const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0"); };
+const notes = n => `<span class="note">${"♪".repeat(n)}</span><span class="note no">${"♪".repeat(2-n)}</span>`;
+const COLORS = ["--pink","--yellow","--mint","--cyan","--orange"];
+const title = "ADVIBE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span style="color:var(${COLORS[i%5]});animation-delay:${i*.08}s">${c}</span>`).join("");
 
-// ---- leaderboard ----
 let SORT = "words";
-const SORTS = {words: (a,b)=>a.words-b.words || took(a)-took(b), time: (a,b)=>took(a)-took(b) || a.words-b.words};
+const SORTS = {words:(a,b)=>a.words-b.words || took(a)-took(b), time:(a,b)=>took(a)-took(b) || a.words-b.words};
 function setSort(k){ SORT = k; route(); }
-function board(){
-  const sorter = k => SORT === k ? `<em>${k}</em>` : `<a href="javascript:setSort('${k}')">${k}</a>`;
+function copyPrompt(b){ navigator.clipboard.writeText(window.PROMPT||""); b.textContent = "COPIED!"; setTimeout(()=>b.textContent="COPY THE PROMPT",1500); }
+
+function scores(){
   const days = [...new Set(S.filter(s=>s.day>0).map(s=>s.day))].sort((a,b)=>b-a);
-  if (!days.length) return `<p>Nobody has solved a puzzle by voice yet. Be first.</p>`;
-  const head = `<span class="quiet">      words    time  stars</span>`;
-  const blocks = days.map(d => {
-    const list = S.filter(s => s.day === d).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
-    const rows = list.map((s,i)=>`${pad(i+1,3)}) ${pad(s.words.toLocaleString(),6)}  ${pad(dur(took(s)),6)}  ${stars(s.stars)}    <a href="#/s/${s.id}">@${esc(s.user)}</a>`);
-    return `<span class="hi">Day ${d}</span>\n${head}\n${rows.join("\n")}`;
-  });
-  return `<p class="quiet">Sort by ${sorter("words")} or ${sorter("time")}. Stars (♪) count first, one per puzzle part solved. Then the fewest words spoken wins, or the fastest solve (first word to last). Click a name to read the conversation.</p>
-   <div class="board">${blocks.join("\n\n")}</div>`;
+  if (!days.length) return `<div class="empty px blink">INSERT VOICE TO PLAY</div>`;
+  return days.map(d => {
+    const list = S.filter(s=>s.day===d).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
+    return `<div class="day px">DAY ${d}</div>
+      <div class="row head"><span></span><span class="px">NAME</span><span class="w px">WORDS</span><span class="t px">TIME</span><span></span></div>
+      ${list.map((s,i)=>`<a class="row" href="#/s/${s.id}"><span class="r">${i+1}</span><span class="n">${esc(s.user)}</span><span class="w">${s.words.toLocaleString()}</span><span class="t">${dur(took(s))}</span><span class="s">${notes(s.stars)}</span></a>`).join("")}`;
+  }).join("");
 }
 
-// ---- views ----
 const views = {
- "": () => `<p>Advent of Code, said out loud. You solve each puzzle by <em>talking</em> to an AI agent instead of typing code, and the conversation is your solution. Everyone's transcript is public, so you can read how they got there.</p>
-   <h2 class="day">» Leaderboard</h2>
-   ${board()}
-   <h2 class="day">» The prompt</h2>
-   <p>Save this as <code>CLAUDE.md</code> in your Advent of Code folder. Say <em>learn mode</em> to learn (it only asks questions), <em>vibe mode</em> to get stars, and <em>submit it</em> when you are done. <a href="javascript:copyPrompt()" id="copy">copy</a> · <a href="prompt.md">raw</a></p>
-   <details><summary>show the prompt</summary><pre class="prompt">${esc(window.PROMPT || "")}</pre></details>
-   <h2 class="day">» How to get on the board</h2>
-   <ol>
-    <li>Clone the repo once: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code></li>
-    <li>Solve the day's puzzle by voice, with the prompt above.</li>
-    <li>Say <em>submit it</em>. Your agent runs a privacy scan, shows you the report, and opens a pull request after you say yes. When it is merged, you are on the board.</li>
-   </ol>`,
+ "": () => `<main>
+   <h1 class="px"><a href="#/">${title}</a></h1>
+   <p class="hook">Advent of Code. <b>No typing.</b> Just talk.</p>
+   <div class="hs">
+     <h2 class="px">HIGH SCORES</h2>
+     <div class="sort">fewest <button class="${SORT==="words"?"on":""}" onclick="setSort('words')">words</button> · <button class="${SORT==="time"?"on":""}" onclick="setSort('time')">fastest</button></div>
+     ${scores()}
+   </div>
+   <div class="btns">
+     <button class="btn" onclick="copyPrompt(this)">COPY THE PROMPT</button>
+     <button class="btn alt" onclick="$('.how').classList.toggle('open')">HOW TO PLAY</button>
+   </div>
+   <div class="how"><ol>
+     <li>Put the prompt in your puzzle folder as <code>CLAUDE.md</code>.</li>
+     <li>Solve the day's puzzle by talking.</li>
+     <li>Say <b>"submit it"</b>. You'll see a privacy check, then it opens a pull request. Merged = you're on the board.</li>
+   </ol><p style="color:var(--mut);font-size:13px">First time: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code> · <a href="prompt.md">read the prompt</a></p></div>
+ </main>`,
  s: id => {
-  const s = S.find(x=>x.id===id); if(!s) return "<p>Not found.</p>";
-  const out = []; let prevTool = false;
+  const s = S.find(x=>x.id===id); if(!s) return `<main><p>Not found. <a href="#/">back</a></p></main>`;
+  const out = [];
   for (const [who, text, ts] of s.turns) {
-    if (who === "tool") { out.push(`<div class="tool"${prevTool?' style="margin-top:-1.2em"':""}>  $ ${redact(text)}</div>`); prevTool = true; continue; }
-    prevTool = false;
-    const tag = who === "you" ? `@${esc(s.user)}` : "claude";
-    out.push(`<div class="turn ${who}"><span class="who">${clock(ts)} ${tag}&gt;</span> ${who==="claude"?md(text):redact(text)}</div>`);
+    if (who === "tool") { out.push(`<div class="tool">⚙ ${redact(text)}</div>`); continue; }
+    out.push(`<div class="turn ${who}"><span class="who">${who==="you" ? esc(s.user) : "claude"} · ${clock(ts)}</span>${who==="claude"?md(text):redact(text)}</div>`);
   }
-  const p = s.privacy||{}, pk = Object.keys(p);
-  return `<h2 class="day">» ${s.day ? "Day " + s.day : "Day 0"}: ${esc(s.title)}</h2>
-   <p>by <em>@${esc(s.user)}</em> using ${esc(s.tool)}. ${s.day ? `Stars: ${stars(s.stars)}. ` : ""}Said <em>${s.words.toLocaleString()}</em> words in ${s.prompts} turns over ${dur(took(s))}. Submitted ${fmtT(s.submitted)}.</p>
-   <p class="quiet">Privacy scan: ${pk.length ? "removed " + pk.map(k=>`${p[k]} ${k}${p[k]>1?(k.endsWith("s")?"es":"s"):""}`).join(", ") : "nothing private found"}. It looks for keys, tokens, cookies, emails, phone numbers, IP addresses, home-folder paths, and words the author listed. Lines with $ are tools Claude ran; their output is left out.</p>
+  return `<div class="read"><a class="back" href="#/">← high scores</a>
+   <h2 class="px">${s.day ? "DAY " + s.day : "MAKING OF"}</h2>
+   <p style="font-size:20px;margin:0 0 6px">${esc(s.title)}</p>
+   <div class="meta"><b>${esc(s.user)}</b> · ${s.day ? notes(s.stars) + " · " : ""}<b>${s.words.toLocaleString()}</b> words · ${dur(took(s))} · ${day(s.submitted)}</div>
    ${out.join("")}
-   <p><a href="#/">← back to the leaderboard</a></p>`;
- },
+   <a class="back" href="#/">← high scores</a></div>`;
+ }
 };
-function copyPrompt(){ navigator.clipboard.writeText(window.PROMPT||""); $("#copy").textContent = "copied ✓"; }
 function route(){
   const [, r="", arg] = location.hash.split("/");
-  if (r && !views[r]) { location.hash = "#/"; return; }
   $("#app").innerHTML = (views[r]||views[""])(arg);
   scrollTo(0,0);
 }
