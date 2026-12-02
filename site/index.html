@@ -30,7 +30,8 @@ h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .row{display:grid;grid-template-columns:52px 1fr 90px 70px 76px;align-items:center;padding:8px 6px;font-size:17px;text-align:left;color:var(--fg)}
 .row:hover{background:#ffffff10;color:var(--fg)}
 .row .r{font-family:"Press Start 2P";font-size:12px}
-.row:nth-of-type(1) .r{color:var(--yellow)}.row:nth-of-type(2) .r{color:var(--cyan)}.row:nth-of-type(3) .r{color:var(--orange)}
+.row[data-go]{cursor:pointer}.row.p1 .r{color:var(--yellow)}.row.p2 .r{color:var(--cyan)}.row.p3 .r{color:var(--orange)}
+.row .gh{color:var(--mut);margin-left:8px;vertical-align:-2px}.row .gh:hover{color:var(--fg)}
 .row .n{color:var(--pink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .w,.row .t{text-align:right;font-variant-numeric:tabular-nums}
 .row .s{text-align:right;letter-spacing:3px;font-size:22px;line-height:1}
@@ -74,11 +75,11 @@ footer a{color:var(--mut);text-decoration:underline}
 <script src="data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-const ID = /^[A-Za-z0-9_-]{1,60}-d\d{1,2}$/, WHO = {you:1, claude:1, tool:1};
+const ID = /^[A-Za-z0-9_-]{1,60}-d\d{1,2}$/, LOGIN = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/, WHO = {you:1, claude:1, tool:1};
 // Treat every submission as untrusted: keep only well-formed ones, force numbers, drop odd turns.
 const S = (window.SUBMISSIONS || []).filter(s => s && ID.test(s.id)).map(s => ({...s,
   day: Math.max(0, Math.min(25, parseInt(s.day) || 0)), stars: Math.max(0, Math.min(2, parseInt(s.stars) || 0)),
-  words: parseInt(s.words) || 0, user: String(s.user || "?"), title: String(s.title || ""),
+  words: parseInt(s.words) || 0, gh: LOGIN.test(s.github || "") ? s.github : "", user: LOGIN.test(s.github || "") ? s.github : s.id.replace(/-d\d+$/, ""), title: String(s.title || ""),
   turns: (Array.isArray(s.turns) ? s.turns : []).filter(t => Array.isArray(t) && WHO[t[0]]).map(t => [t[0], String(t[1]), String(t[2])])}));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const redact = t => esc(t).replace(/\[(email|phone|secret|ip|redacted|private key)\]/g, '<span class="redact" title="hidden by the privacy scan">$1</span>');
@@ -108,7 +109,7 @@ function scores(){
     const list = S.filter(s=>s.day===d).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
     return `<div class="day px">DAY ${d}</div>
       <div class="row head"><span></span><span class="px">NAME</span><span class="w px">WORDS</span><span class="t px">TIME</span><span class="s px" style="font-size:10px;letter-spacing:0">STARS</span></div>
-      ${list.map((s,i)=>`<a class="row" href="#/s/${s.id}"><span class="r">${i+1}</span><span class="n">${esc(s.user)}</span><span class="w">${s.words.toLocaleString()}</span><span class="t">${dur(took(s))}</span><span class="s">${notes(s.stars)}</span></a>`).join("")}`;
+      ${list.map((s,i)=>`<div class="row p${i+1}" data-go="#/s/${s.id}"><span class="r">${i+1}</span><span class="n">${esc(s.user)}${s.gh ? `<a class="gh" href="https://github.com/${s.gh}" target="_blank" rel="noopener" title="${s.gh} on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>` : ""}</span><span class="w">${s.words.toLocaleString()}</span><span class="t">${dur(took(s))}</span><span class="s">${notes(s.stars)}</span></div>`).join("")}`;
   }).join("");
 }
 
@@ -145,7 +146,7 @@ const views = {
   return `<div class="read"><a class="back" href="#/">← high scores</a>
    <h2 class="px">${s.day ? "DAY " + s.day : "MAKING OF"}</h2>
    <p style="font-size:20px;margin:0 0 6px">${esc(s.title)}</p>
-   <div class="meta"><b>${esc(s.user)}</b> · ${s.day ? notes(s.stars) + " · " : ""}<b>${s.words.toLocaleString()}</b> words · ${dur(took(s))} · ${day(s.submitted)}</div>
+   <div class="meta">${s.gh ? `<a href="https://github.com/${s.gh}" target="_blank" rel="noopener"><b>@${s.gh}</b> on GitHub</a>` : `<b>${esc(s.user)}</b>`} · ${s.day ? notes(s.stars) + " · " : ""}<b>${s.words.toLocaleString()}</b> words · ${dur(took(s))} · ${day(s.submitted)}</div>
    ${out.join("")}
    <a class="back" href="#/">← high scores</a></div>`;
  }
@@ -155,6 +156,7 @@ function route(){
   $("#app").innerHTML = (views[r]||views[""])(arg);
   scrollTo(0,0);
 }
+addEventListener("click", e => { const r = e.target.closest(".row[data-go]"); if (r && !e.target.closest("a")) location.hash = r.dataset.go; });
 addEventListener("hashchange", route); route();
 </script>
 </body></html>
