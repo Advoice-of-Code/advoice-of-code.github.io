@@ -32,7 +32,7 @@ h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .row .r{font-family:"Press Start 2P";font-size:12px}
 .row[data-go]{cursor:pointer}.row.p1 .r{color:var(--yellow)}.row.p2 .r{color:var(--cyan)}.row.p3 .r{color:var(--orange)}
 .row .gh{color:var(--mut);margin-left:8px;vertical-align:-2px}.row .gh:hover{color:var(--fg)}
-.row .n{color:var(--pink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{color:var(--fg);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .w,.row .t{text-align:right;font-variant-numeric:tabular-nums}
 .row .s{text-align:right;letter-spacing:3px;font-size:22px;line-height:1}
 .head{font-size:10px;color:var(--mut);padding:0 6px 4px}.head span{font-family:"Press Start 2P"}
@@ -45,6 +45,18 @@ h1 span{display:inline-block;text-shadow:3px 3px 0 #000}
 .peek:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(transparent,#0b0620)}
 .peek:hover{color:var(--fg);border-color:var(--cyan)}
 .peek .full{position:absolute;right:0;bottom:0;z-index:1;color:var(--cyan);font-size:12px;background:#0b0620;padding:4px 12px 6px 14px;box-shadow:-12px 0 12px #0b0620}
+.demo{max-width:560px;margin:-14px auto 34px;text-align:left;font-size:14px;line-height:1.5}
+.db{padding:9px 13px;margin:0 0 8px;max-width:82%;border-left:3px solid}
+.db span{display:block;font-family:"Press Start 2P";font-size:8px;margin-bottom:5px}
+.db.c{background:#38d9ff14;border-color:var(--cyan)}.db.c span{color:var(--cyan)}
+.db.y{background:#ff3ea51a;border-color:var(--pink);margin-left:auto}.db.y span{color:var(--pink)}
+.db em{color:var(--yellow);font-style:normal}
+.dl{display:block;text-align:right;font-size:12px;color:var(--cyan)}
+.row.ghost{border-top:1px dashed #ffffff26;margin-top:4px}.row.ghost:hover{background:none}
+.row.ghost .r{color:var(--mut)}.row.ghost .n{color:var(--pink);font-weight:700}
+.row.ghost .j{grid-column:3/6;text-align:right}
+.mini{font-family:"Press Start 2P";font-size:9px;padding:8px 10px;border:0;cursor:pointer;color:var(--bg);background:var(--yellow);box-shadow:0 3px 0 #b8941a}
+.mini:active{transform:translateY(2px);box-shadow:0 1px 0 #b8941a}
 .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 .btn{font-family:"Press Start 2P";font-size:12px;padding:16px 18px;border:0;cursor:pointer;color:var(--bg);background:var(--yellow);box-shadow:0 6px 0 #b8941a;transition:transform .08s}
 .btn.alt{background:var(--mint);box-shadow:0 6px 0 #1fa877}
@@ -104,7 +116,7 @@ const title = "ADVIBE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span styl
 let SORT = "words";
 const SORTS = {words:(a,b)=>a.words-b.words || took(a)-took(b), time:(a,b)=>took(a)-took(b) || a.words-b.words};
 function setSort(k){ SORT = k; route(); }
-function copyPrompt(b){ navigator.clipboard.writeText(window.PROMPT||""); b.textContent = "COPIED!"; setTimeout(()=>b.textContent="COPY THE PROMPT",1500); }
+function copyPrompt(b){ const t = b.textContent; navigator.clipboard.writeText(window.PROMPT||""); b.textContent = "COPIED!"; setTimeout(()=>b.textContent=t,1500); }
 
 function scores(){
   const days = [...new Set(S.filter(s=>s.day>0).map(s=>s.day))].sort((a,b)=>b-a);
@@ -113,15 +125,22 @@ function scores(){
     const list = S.filter(s=>s.day===d).sort((a,b)=> b.stars-a.stars || SORTS[SORT](a,b));
     return `<div class="day px">DAY ${d}</div>
       <div class="row head"><span></span><span class="px">NAME</span><span class="w px">WORDS</span><span class="t px">TIME</span><span class="s px" style="font-size:10px;letter-spacing:0">STARS</span></div>
-      ${list.map((s,i)=>`<div class="row p${i+1}" data-go="#/s/${s.id}"><span class="r">${i+1}</span><span class="n">${esc(s.user)}${s.gh ? `<a class="gh" href="https://github.com/${s.gh}" target="_blank" rel="noopener" title="${s.gh} on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>` : ""}</span><span class="w">${s.words.toLocaleString()}</span><span class="t">${dur(took(s))}</span><span class="s">${notes(s.stars)}</span></div>`).join("")}`;
+      ${list.map((s,i)=>`<div class="row p${i+1}" data-go="#/s/${s.id}"><span class="r">${i+1}</span><span class="n">${esc(s.user)}${s.gh ? `<a class="gh" href="https://github.com/${s.gh}" target="_blank" rel="noopener" title="${s.gh} on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>` : ""}</span><span class="w">${s.words.toLocaleString()}</span><span class="t">${dur(took(s))}</span><span class="s">${notes(s.stars)}</span></div>`).join("")}
+      ${d===days[0] ? `<div class="row ghost"><span class="r">?</span><span class="n">you?</span><span class="j"><button class="mini" onclick="copyPrompt(this)">COPY THE PROMPT</button></span></div>` : ""}`;
   }).join("");
 }
 
 const views = {
  "": () => `<main>
    <h1 class="px"><a href="#/">${title}</a></h1>
-   <p class="hook">Advent of Code. <b>No typing.</b> Just talk.</p>
+   <p class="hook">People solve Advent of Code in Rust, Perl, even Excel. Here, you solve it <b>out loud</b>.</p>
    <p class="sub2">The AI won't solve it for you. It asks questions until <b>you</b> figure it out, and that's the fun part.</p>
+   <div class="demo">
+     <div class="db c"><span>claude</span>A teacher has 30 students and wants the 3 tallest students. … What one instruction can the teacher give so that the 3 tallest students are easy to find?</div>
+     <div class="db y"><span>player</span>Everyone stand in a line such that the person to the right of you is taller or the same and the person to the left of you is shorter or the same.</div>
+     <div class="db c"><span>claude</span>That rule is exactly the definition of a <em>sorted</em> line. You found it without help.</div>
+     <a class="dl" href="#/s/titojankowski-d1">read the whole Day 1 conversation →</a>
+   </div>
    <div class="hs">
      <h2 class="px">HIGH SCORES</h2>
      <div class="sort">fewest <button class="${SORT==="words"?"on":""}" onclick="setSort('words')">words</button> · <button class="${SORT==="time"?"on":""}" onclick="setSort('time')">fastest</button></div>

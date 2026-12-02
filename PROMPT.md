@@ -34,6 +34,7 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 ## When the plan is mine
 - When I have said the whole plan in my own words, ask "Want me to code it?" and stop.
 - If yes: write the code from my words, with my words as comments. Check it on the puzzle's example first.
+- Then review the code with me, the same way as the puzzle: one question at a time, so I understand what each part does. Ask me what a part does before you tell me. If I am wrong, ask a smaller question. If I say "skip", skip it.
 - My real input lives on adventofcode.com, behind my login. Ask me to save it as `input.txt` in this folder, or to paste it to you. If you can use a browser and I say yes, you may get it from my logged-in browser.
 - Run the code on my input and show me the answer. I type it into Advent of Code myself, so I see the star. (With a browser, you may enter it for me if I ask.)
 - If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
