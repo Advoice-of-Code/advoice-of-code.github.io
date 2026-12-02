@@ -34,9 +34,16 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 - Run the code on my input and show me the answer. I type it into Advent of Code myself, so I see the star. (With a browser, you may enter it for me if I ask.)
 - If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
 
+## First time only
+The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle, ask me two things, one at a time:
+1. My GitHub login.
+2. "When you submit, should I post your whole conversation, or only your score (words, time and stars)?"
+
+Save my answers as `{"github": "<login>", "transcript": true}` (or `false` for score only) in `~/advibe-of-code/.advibe.json`. It stays on my computer. If I want to change it later, I will say so.
+
 ## "Submit it"
-The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). When I say "submit it" (or "post it"):
+When I say "submit it" (or "post it"):
 1. Find this session's log: the newest `.jsonl` in `~/.claude/projects/<this folder, with / as ->/`.
-2. In `~/advibe-of-code`, run `python3 scripts/add_session.py <log> --github <my GitHub login> --day <N> --stars <N> --title "<one line about what happened>"`.
-3. Show me the privacy scan report and the title. Ask "Post it?" and stop.
+2. In `~/advibe-of-code`, run `python3 scripts/add_session.py <log> --github <login from .advibe.json> --day <N> --stars <N> --title "<one line about what happened>"`. Add `--private` if `.advibe.json` says `"transcript": false`: then only my score is posted, and the conversation stays on my computer.
+3. Show me the privacy scan report (for the full conversation), the title, and whether it posts the conversation or only the score. Ask "Post it?" and stop.
 4. Only after I say yes: run `scripts/submit.sh submissions/<login>-d<N>.json`. It opens a pull request. Give me the link. When the pull request is merged, I am on the leaderboard.

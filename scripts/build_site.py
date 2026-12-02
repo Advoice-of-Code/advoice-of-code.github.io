@@ -18,6 +18,7 @@ def parse(s): return datetime.fromisoformat(s.replace("Z", "+00:00"))
 subs = []
 for f in sorted(glob.glob(os.path.join(here, "..", "submissions", "*.json"))):
     sub = json.load(open(f))
+    sub.setdefault("turns", []); sub.setdefault("privacy", {})
     for x in sub["turns"]:
         x[1], found = scrub(x[1])
         for k, _ in found: sub["privacy"][k] = sub["privacy"].get(k, 0) + 1
@@ -35,7 +36,8 @@ for s in (json.load(open(os.path.join(here, "samples.json"))) if "--samples" in 
 
 for s in subs:
     s["prompts"] = sum(1 for x in s["turns"] if x[0] == "you")
-    s["words"] = sum(len(x[1].split()) for x in s["turns"] if x[0] == "you")
+    if s.get("transcript") is not False:  # score-only entries bring their own word count
+        s["words"] = sum(len(x[1].split()) for x in s["turns"] if x[0] == "you")
 out = os.path.join(here, "..", "site", "data.js")
 prompt = open(os.path.join(here, "..", "PROMPT.md")).read()
 open(os.path.join(here, "..", "site", "prompt.md"), "w").write(prompt)
@@ -50,7 +52,7 @@ d1 = sorted([s for s in subs if s["day"] == 1], key=lambda s: (-s["stars"], s["s
 md += [f"| {i+1} | @{s['user']} | {'★'*s['stars']} | {s['submitted']} | {s['prompts']} |" for i, s in enumerate(d1)]
 md += ["", "## Transcripts", ""]
 for s in subs:
-    md += [f"### @{s['user']}: {s['title']}", ""]
+    md += [f"### @{s['user']}: {s['title']}", ""] + (["_Score only: the conversation was kept private._", ""] if not s["turns"] else [])
     for who, text, ts in s["turns"]:
         md.append(f"- ⚙️ `{text}`" if who == "tool" else f"**{'@'+s['user'] if who=='you' else 'Claude'}** ({ts[11:16]} UTC): {text}\n")
     md.append("")

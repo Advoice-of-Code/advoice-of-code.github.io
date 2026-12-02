@@ -133,7 +133,7 @@ const views = {
    <ol>
      <li>Put the prompt in your puzzle folder as <code>CLAUDE.md</code>.</li>
      <li>Open the day's puzzle on Advent of Code and talk it through with your AI. Type your answer into Advent of Code to get your star.</li>
-     <li>Say <b>"submit it"</b>. You'll see a privacy check, then it opens a pull request. Merged = you're on the board.</li>
+     <li>Say <b>"submit it"</b>. It posts your whole conversation, or only your score if you chose that at setup. It opens a pull request. Merged = you're on the board.</li>
    </ol><p style="color:var(--mut);font-size:13px">First time: <code>gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code</code> · <a href="prompt.md">read the prompt</a></p></div>
  </main>`,
  s: id => {
@@ -147,7 +147,7 @@ const views = {
    <h2 class="px">${s.day ? "DAY " + s.day : "MAKING OF"}</h2>
    <p style="font-size:20px;margin:0 0 6px">${esc(s.title)}</p>
    <div class="meta">${s.gh ? `<a href="https://github.com/${s.gh}" target="_blank" rel="noopener"><b>@${s.gh}</b> on GitHub</a>` : `<b>${esc(s.user)}</b>`} · ${s.day ? notes(s.stars) + " · " : ""}<b>${s.words.toLocaleString()}</b> words · ${dur(took(s))} · ${day(s.submitted)}</div>
-   ${out.join("")}
+   ${out.length ? out.join("") : `<p class="tool" style="font-size:15px;margin-top:24px">🔒 ${esc(s.user)} kept this conversation private. Only the score is posted.</p>`}
    <a class="back" href="#/">← high scores</a></div>`;
  }
 };

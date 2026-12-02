@@ -17,7 +17,7 @@ ID = re.compile(r"^[A-Za-z0-9_-]{1,60}-d\d{1,2}$")
 TIME = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]")  # incl. text-direction tricks
 FIELDS = {"id", "user", "github", "avatar", "day", "stars", "keys", "tool", "title", "badges", "real",
-          "started", "submitted", "privacy", "turns"}
+          "started", "submitted", "privacy", "turns", "transcript", "words"}
 BADGES = {"onebreath", "blindfold", "shame"}
 
 def short_text(v, n):
@@ -50,7 +50,12 @@ def check(f, author):
         if str(s.get("github", "")).lower() != author: e.append(f"{f}: 'github' must be your login ({author})")
         if not str(s.get("id", "")).lower().startswith(author + "-d"): e.append(f"{f}: id must be {author}-d<day>")
     t = s.get("turns")
-    if not (isinstance(t, list) and 0 < len(t) <= MAX_TURNS): e.append(f"{f}: turns must be a list of 1-{MAX_TURNS}")
+    if "transcript" in s and type(s["transcript"]) is not bool: e.append(f"{f}: transcript must be true or false")
+    if s.get("transcript") is False:  # score only: no conversation, just the word count
+        if t not in (None, []): e.append(f"{f}: a score-only submission must have no turns")
+        if not (type(s.get("words")) is int and 0 <= s["words"] < 10**6): e.append(f"{f}: words must be a whole number")
+    elif "words" in s: e.append(f"{f}: words is counted from the turns; leave it out")
+    elif not (isinstance(t, list) and 0 < len(t) <= MAX_TURNS): e.append(f"{f}: turns must be a list of 1-{MAX_TURNS}")
     else:
         for i, x in enumerate(t):
             if not (isinstance(x, list) and len(x) == 3 and x[0] in ("you", "claude", "tool")
