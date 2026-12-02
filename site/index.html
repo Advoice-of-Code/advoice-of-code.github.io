@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Advibe of Code</title>
+<title>Advoice of Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <link rel="alternate" type="text/markdown" href="index.md">
@@ -111,7 +111,7 @@ const took = s => new Date(s.submitted) - new Date(s.started);
 const dur = ms => { const m = Math.round(ms/60000); return m < 60 ? m + "m" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0"); };
 const notes = n => `<span class="note">${"★".repeat(n)}</span><span class="note no">${"★".repeat(2-n)}</span>`;
 const COLORS = ["--pink","--yellow","--mint","--cyan","--orange"];
-const title = "ADVIBE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span style="color:var(${COLORS[i%5]})">${c}</span>`).join("");
+const title = "ADVOICE OF CODE".split("").map((c,i)=> c===" " ? " " : `<span style="color:var(${COLORS[i%5]})">${c}</span>`).join("");
 
 let SORT = "words";
 const SORTS = {words:(a,b)=>a.words-b.words || took(a)-took(b), time:(a,b)=>took(a)-took(b) || a.words-b.words};

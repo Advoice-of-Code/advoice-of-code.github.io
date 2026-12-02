@@ -1,5 +1,5 @@
 #!/bin/sh
-# Open a pull request that adds one submission to Advibe of Code.
+# Open a pull request that adds one submission to Advoice of Code.
 # usage: scripts/submit.sh submissions/<login>-d<N>.json
 # Needs the GitHub CLI (gh) logged in. It forks the repo into your account if you have no fork yet.
 set -e

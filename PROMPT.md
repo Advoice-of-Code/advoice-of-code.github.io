@@ -1,8 +1,8 @@
-# The Advibe of Code prompt
+# The Advoice of Code prompt
 
 Put this file in your Advent of Code folder as `CLAUDE.md` (or `AGENTS.md` for other agents). Then talk the puzzle through. Say "submit it" at the end.
 
-Join the official Advibe of Code private leaderboard on Advent of Code: go to https://adventofcode.com/2026/leaderboard/private and enter the code **860539-e55651eb**.
+Join the official Advoice of Code private leaderboard on Advent of Code: go to https://adventofcode.com/2026/leaderboard/private and enter the code **860539-e55651eb**.
 
 ---
 
@@ -40,7 +40,7 @@ I read your reply from the top, and I start thinking before I finish it, so anyt
 - If Advent of Code says the answer is wrong, do not fix it alone. Ask me one question that points at the problem.
 
 ## First time only
-The Advibe of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle:
+The Advoice of Code repo is cloned at `~/advibe-of-code` (`gh repo clone Advibe-of-Code/advibe-of-code.github.io ~/advibe-of-code` if it is not). If `~/advibe-of-code/.advibe.json` does not exist, before the puzzle:
 1. Get my GitHub login with `gh api user --jq .login`. If `gh` is not logged in, ask me to run `gh auth login`.
 2. Ask me: "When you submit, should I post your whole conversation, or only your score (words, time and stars)?"
 

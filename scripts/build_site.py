@@ -46,7 +46,7 @@ open(out, "w").write("window.PROMPT = " + json.dumps(prompt.split("---", 1)[1].s
 print(f"{len(subs)} submissions → site/data.js", file=sys.stderr)
 
 # markdown copy of the site (index.md + llms.txt) for readers and agents
-md = ["# Advibe of Code", "", "Advent of Code, said out loud. People solve each puzzle by talking to an AI agent and post the raw transcript.", "",
+md = ["# Advoice of Code", "", "Advent of Code, said out loud. People solve each puzzle by talking to an AI agent and post the raw transcript.", "",
       "## Day 1 leaderboard", "", "| # | Elf | Stars | Submitted (UTC) | Things said |", "|---|---|---|---|---|"]
 d1 = sorted([s for s in subs if s["day"] == 1], key=lambda s: (-s["stars"], s["submitted"], s["words"]))
 md += [f"| {i+1} | @{s['user']} | {'★'*s['stars']} | {s['submitted']} | {s['prompts']} |" for i, s in enumerate(d1)]
@@ -58,4 +58,4 @@ for s in subs:
     md.append("")
 site = os.path.join(here, "..", "site")
 open(os.path.join(site, "index.md"), "w").write("\n".join(md))
-open(os.path.join(site, "llms.txt"), "w").write("# Advibe of Code\n\n> Advent of Code solved by voice with AI agents; each solve is a raw, privacy-scanned transcript.\n\n- [Full site as markdown](index.md)\n")
+open(os.path.join(site, "llms.txt"), "w").write("# Advoice of Code\n\n> Advent of Code solved by voice with AI agents; each solve is a raw, privacy-scanned transcript.\n\n- [Full site as markdown](index.md)\n")

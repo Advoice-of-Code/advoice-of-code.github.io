@@ -1,4 +1,4 @@
-# 🎄 Advibe of Code
+# 🎄 Advoice of Code
 
 Advent of Code, said out loud. You solve each puzzle by talking to an AI agent, and you post the raw
 conversation. The site shows every transcript and a leaderboard: stars first, then the fewest words spoken.
