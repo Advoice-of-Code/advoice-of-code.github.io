@@ -1,19 +1,27 @@
 name: Check submission
-on: pull_request
-permissions: { contents: read }
+# Runs OUR copy of the checker from main on the pull request's files, read as data.
+# pull_request_target: the workflow and scripts come from main, so a pull request cannot change the check.
+# Nothing from the pull request is ever run: its files are only read with `git show`.
+on: pull_request_target
+permissions: { contents: read, pull-requests: read }
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - name: Only submissions/ may change
+      - uses: actions/checkout@v4          # main (the base), not the pull request
+        with: { persist-credentials: false }
+      - name: Fetch the pull request as data
+        run: git fetch -q --no-tags origin "pull/${{ github.event.pull_request.number }}/head:pr"
+      - name: Only one new file in submissions/
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          changed=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename')
           echo "$changed"
-          bad=$(echo "$changed" | grep -v '^submissions/[A-Za-z0-9_-]*-d[0-9]*\.json$' || true)
-          if [ -n "$bad" ]; then echo "::error::A submission PR may only add submissions/<github-login>-d<day>.json. Other files: $bad"; exit 1; fi
-          echo "$changed" > changed.txt
+          bad=$(echo "$changed" | grep -v -E '^submissions/[A-Za-z0-9_-]{1,60}-d[0-9]{1,2}\.json$' || true)
+          if [ -n "$bad" ]; then echo "::error::A submission may only add or change submissions/<your-login>-d<day>.json. Also changed: $bad"; exit 1; fi
+          mkdir -p /tmp/pr/submissions
+          for f in $changed; do git show "pr:$f" > "/tmp/pr/$f"; done
+          echo "$changed" | sed 's#^#/tmp/pr/#' > /tmp/pr/list.txt
       - name: Check format, author and privacy
         env: { PR_AUTHOR: "${{ github.event.pull_request.user.login }}" }
-        run: python3 scripts/check_submission.py --author "$PR_AUTHOR" $(cat changed.txt)
+        run: python3 scripts/check_submission.py --author "$PR_AUTHOR" $(cat /tmp/pr/list.txt)
