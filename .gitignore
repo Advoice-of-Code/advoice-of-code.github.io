@@ -16,3 +16,4 @@ mockup/
 /transcript.html
 scripts/render_page.py
 scripts/transcript.template.html
+input/
